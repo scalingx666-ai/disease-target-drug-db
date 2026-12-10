@@ -1,9 +1,7 @@
 # -*- coding: utf-8 -*-
-"""v8 expansion: new disease areas (infectious, NTD, pediatric, women, urology, hep/GI, neuro, heme, derm, eye/ENT, oral, rare), filtered by v7 seen index.
-
-Europe PMC is fetched in parallel (pageSize=500). The seen-index is used
-read-only during fetching; accepted records are deduped globally afterwards.
-"""
+"""v9 expansion: pain, sleep, addiction, allergy/autoimmune, critical care,
+geriatrics, endocrine/metabolic, cardiovascular, respiratory, bone, dermatology,
+and rare/metabolic disease.  Filters against the v8 seen index."""
 
 import json
 import os
@@ -23,87 +21,82 @@ WORKERS = 4
 
 EPMC_QUERIES = [
     {
-        "tag": "E_infectious_ai",
-        "query": '("influenza" OR "respiratory syncytial virus" OR "dengue" OR "zika" OR "ebola" OR "marburg" OR "antimicrobial resistance" OR "antibiotic resistance" OR "aspergillosis" OR "candidiasis") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
+        "tag": "E_pain_ai",
+        "query": '("migraine" OR "cluster headache" OR "neuropathic pain" OR "fibromyalgia" OR "low back pain" OR "chronic pain") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
         "sources": ["MED", "PMC", "PPR"],
-        "max_pages": 2,
+        "max_pages": 4,
     },
     {
-        "tag": "E_ntd_ai",
-        "query": '("leishmaniasis" OR "chagas" OR "schistosomiasis" OR "lymphatic filariasis" OR "onchocerciasis" OR "sleeping sickness" OR "buruli ulcer" OR "trachoma") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
+        "tag": "E_sleep_ai",
+        "query": '("insomnia" OR "obstructive sleep apnea" OR "narcolepsy" OR "restless legs syndrome" OR "circadian rhythm disorder") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
         "sources": ["MED", "PMC", "PPR"],
-        "max_pages": 2,
+        "max_pages": 4,
     },
     {
-        "tag": "E_peds_ai",
-        "query": '("pediatric cancer" OR "childhood cancer" OR "neuroblastoma" OR "medulloblastoma" OR "congenital heart disease" OR "neonatal sepsis" OR "pediatric metabolic disease") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
+        "tag": "E_addiction_psych_ai",
+        "query": '("opioid use disorder" OR "alcohol use disorder" OR "nicotine dependence" OR "schizophrenia" OR "bipolar disorder" OR "post-traumatic stress disorder" OR "obsessive-compulsive disorder" OR "eating disorder") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
         "sources": ["MED", "PMC", "PPR"],
-        "max_pages": 2,
+        "max_pages": 4,
     },
     {
-        "tag": "E_women_ai",
-        "query": '("endometriosis" OR "polycystic ovary syndrome" OR "preeclampsia" OR "uterine fibroids" OR "menopause" OR "primary ovarian insufficiency") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
+        "tag": "E_allergy_autoimmune_ai",
+        "query": '("atopic dermatitis" OR "allergic rhinitis" OR "systemic lupus erythematosus" OR "Sjogren syndrome" OR "systemic sclerosis" OR "ANCA vasculitis" OR "graft-versus-host disease" OR "transplant rejection") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
         "sources": ["MED", "PMC", "PPR"],
-        "max_pages": 2,
+        "max_pages": 4,
     },
     {
-        "tag": "E_urology_ai",
-        "query": '("benign prostatic hyperplasia" OR "interstitial cystitis" OR "kidney stones" OR "IgA nephropathy" OR "autosomal dominant polycystic kidney disease" OR "focal segmental glomerulosclerosis") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
+        "tag": "E_critical_ai",
+        "query": '("sepsis" OR "septic shock" OR "acute respiratory distress syndrome" OR "acute kidney injury" OR "burn injury" OR "trauma" OR "postoperative complication") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
         "sources": ["MED", "PMC", "PPR"],
-        "max_pages": 2,
+        "max_pages": 4,
     },
     {
-        "tag": "E_hep_gi2_ai",
-        "query": '("primary biliary cholangitis" OR "primary sclerosing cholangitis" OR "autoimmune hepatitis" OR "chronic pancreatitis" OR "celiac disease" OR "eosinophilic esophagitis") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
+        "tag": "E_geriatric_ai",
+        "query": '("sarcopenia" OR "frailty" OR "cachexia" OR "delirium" OR "falls" OR "aging" OR "age-related disease") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
         "sources": ["MED", "PMC", "PPR"],
-        "max_pages": 2,
+        "max_pages": 4,
     },
     {
-        "tag": "E_neuro2_ai",
-        "query": '("Huntington disease" OR "frontotemporal dementia" OR "Lewy body dementia" OR "vascular dementia" OR "traumatic brain injury" OR "spinal cord injury" OR "myasthenia gravis" OR "Guillain-Barre") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
+        "tag": "E_endocrine_ai",
+        "query": '("obesity" OR "insulin resistance" OR "thyroid disease" OR "adrenal insufficiency" OR "pituitary adenoma" OR "diabetic complication" OR "metabolic syndrome") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
         "sources": ["MED", "PMC", "PPR"],
-        "max_pages": 2,
+        "max_pages": 4,
     },
     {
-        "tag": "E_heme_ai",
-        "query": '("sickle cell disease" OR "beta-thalassemia" OR "hemophilia" OR "venous thromboembolism" OR "aplastic anemia" OR "myelodysplastic syndrome" OR "myeloproliferative neoplasm") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
+        "tag": "E_cardio2_ai",
+        "query": '("heart failure" OR "atrial fibrillation" OR "pulmonary arterial hypertension" OR "aortic stenosis" OR "peripheral artery disease" OR "stroke") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
         "sources": ["MED", "PMC", "PPR"],
-        "max_pages": 2,
+        "max_pages": 4,
     },
     {
-        "tag": "E_derm2_ai",
-        "query": '("vitiligo" OR "alopecia areata" OR "hidradenitis suppurativa" OR "chronic wound" OR "keloid" OR "urticaria") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
+        "tag": "E_resp2_ai",
+        "query": '("chronic obstructive pulmonary disease" OR "asthma" OR "cystic fibrosis" OR "bronchiectasis" OR "pulmonary hypertension") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
         "sources": ["MED", "PMC", "PPR"],
-        "max_pages": 2,
+        "max_pages": 4,
     },
     {
-        "tag": "E_eye_ent_ai",
-        "query": '("uveitis" OR "retinitis pigmentosa" OR "dry eye" OR "hearing loss" OR "tinnitus" OR "chronic rhinosinusitis") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
+        "tag": "E_bone_ai",
+        "query": '("osteoporosis" OR "osteoarthritis" OR "rheumatoid arthritis" OR "fracture healing" OR "osteosarcoma" OR "sarcopenia") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
         "sources": ["MED", "PMC", "PPR"],
-        "max_pages": 2,
+        "max_pages": 4,
     },
     {
-        "tag": "E_oral_ai",
-        "query": '("periodontitis" OR "oral cancer" OR "oral squamous cell carcinoma" OR "temporomandibular joint disorder") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
+        "tag": "E_derm_ai2",
+        "query": '("psoriasis" OR "atopic dermatitis" OR "acne" OR "rosacea" OR "skin fibrosis" OR "melanoma") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
         "sources": ["MED", "PMC", "PPR"],
-        "max_pages": 2,
+        "max_pages": 4,
     },
     {
-        "tag": "E_rare2_ai",
-        "query": '("sarcoidosis" OR "amyloidosis" OR "Behcet" OR "IgG4-related disease" OR "mastocytosis" OR "vasculitis" OR "aortic aneurysm" OR "lymphedema") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
+        "tag": "E_rare_metab_ai",
+        "query": '("lysosomal storage disease" OR "mitochondrial disease" OR "Fabry disease" OR "Gaucher disease" OR "phenylketonuria" OR "rare metabolic disease" OR "inborn error of metabolism") AND ("drug repurposing" OR "target identification" OR "therapeutic target" OR "drug target") AND ("machine learning" OR "deep learning" OR "artificial intelligence" OR "computational")',
         "sources": ["MED", "PMC", "PPR"],
-        "max_pages": 2,
+        "max_pages": 4,
     },
 ]
 
 ARXIV_QUERIES = [
-    {"tag": "A_v8_biomed", "query": 'cat:q-bio.QM AND (all:"drug repurposing" OR all:"drug target" OR all:"therapeutic target")', "max_results": 500},
-]
-
-ARXIV_QUERIES = [
-    {"tag": "A_qbio", "query": 'cat:q-bio.QM AND (all:"drug" OR all:"target")', "max_results": 500},
-    {"tag": "A_cslg_drug", "query": 'cat:cs.LG AND (all:"drug discovery" OR all:"drug repurposing")', "max_results": 600},
-    {"tag": "A_kg_drug", "query": 'all:"knowledge graph" AND all:"drug repurposing"', "max_results": 400},
+    {"tag": "A_v9_biomed", "query": 'cat:q-bio.QM AND (all:"drug repurposing" OR all:"drug target" OR all:"therapeutic target")', "max_results": 400},
+    {"tag": "A_v9_ml", "query": 'cat:cs.LG AND (all:"drug discovery" OR all:"drug repurposing")', "max_results": 500},
 ]
 
 
@@ -184,7 +177,7 @@ def write_jsonl(records, filename):
 
 
 def main():
-    idx = SeenIndex(os.path.join(BASE, "..", "v7", "seen_index"))
+    idx = SeenIndex(os.path.join(BASE, "..", "v8", "seen_index"))
     print("loaded seen index", len(idx.ids))
 
     all_raw = []
@@ -196,7 +189,6 @@ def main():
             meta[spec["tag"]] = {"hits": hits, "pages": pages}
             all_raw.extend(recs)
 
-    # exact dedupe across queries, merge tags
     by_key = {}
     for r in all_raw:
         k = key_of(r) or (r.get("title") or "").lower()
@@ -210,7 +202,6 @@ def main():
     records = list(by_key.values())
     print("raw", len(all_raw), "exact unique", len(records))
 
-    # vector check against v4 index (read-only)
     accepted = []
     reasons = Counter()
     checks = idx.check_batch(records)
@@ -278,9 +269,9 @@ def main():
         })
         print(f"{spec['tag']} fetched={len(recs)} accepted={len(acc)}")
 
-    write_jsonl(accepted, "epmc_v8.jsonl")
-    write_jsonl(all_arxiv, "arxiv_v8.jsonl")
-    with open(os.path.join(RAW, "queries_v8.json"), "w", encoding="utf-8") as f:
+    write_jsonl(accepted, "epmc_v9.jsonl")
+    write_jsonl(all_arxiv, "arxiv_v9.jsonl")
+    with open(os.path.join(RAW, "queries_v9.json"), "w", encoding="utf-8") as f:
         json.dump(log, f, ensure_ascii=False, indent=2)
 
     print("NEW EuropePMC", len(accepted))

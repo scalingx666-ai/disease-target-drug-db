@@ -1,47 +1,47 @@
 {
-  "papers": 31875,
-  "candidates": 854,
-  "new_papers": 4721,
-  "new_candidates": 166,
+  "papers": 36078,
+  "candidates": 978,
+  "new_papers": 4203,
+  "new_candidates": 124,
   "by_confidence": {
-    "high": 127,
-    "medium": 495,
-    "low": 232
+    "high": 143,
+    "medium": 565,
+    "low": 270
   },
   "by_tier": {
-    "T2": 23120,
-    "T1": 4572,
-    "preprint": 4183
+    "T2": 26388,
+    "T1": 5385,
+    "preprint": 4305
   },
   "by_type": {
-    "journal": 15450,
-    "review": 12242,
-    "preprint": 4183
+    "journal": 17827,
+    "review": 13946,
+    "preprint": 4305
   },
   "by_source": {
-    "europepmc": 30387,
-    "arxiv": 1488
+    "europepmc": 34530,
+    "arxiv": 1548
   },
   "top_diseases": [
     [
       "Leukemia",
-      103
+      125
     ],
     [
       "Breast cancer",
-      50
+      55
     ],
     [
       "Alzheimer's disease",
-      40
+      47
     ],
     [
       "Non-small cell lung cancer",
-      38
+      41
     ],
     [
       "Psoriasis",
-      37
+      38
     ],
     [
       "Inflammatory bowel disease",
@@ -49,39 +49,43 @@
     ],
     [
       "Rheumatoid arthritis",
-      30
+      33
     ],
     [
       "Type 2 diabetes",
-      28
+      33
     ],
     [
       "Osteoarthritis",
       24
     ],
     [
-      "Hepatocellular carcinoma",
-      23
-    ],
-    [
       "Sepsis",
-      19
+      24
     ],
     [
-      "Asthma",
-      16
+      "Hepatocellular carcinoma",
+      24
     ],
     [
       "Major depressive disorder",
-      16
+      20
     ],
     [
       "Colorectal cancer",
-      15
+      19
     ],
     [
       "Idiopathic pulmonary fibrosis",
-      15
+      18
+    ],
+    [
+      "Asthma",
+      17
+    ],
+    [
+      "Prostate cancer",
+      16
     ],
     [
       "Chronic kidney disease",
@@ -92,53 +96,49 @@
       15
     ],
     [
-      "Prostate cancer",
-      14
+      "Parkinson's disease",
+      15
     ],
     [
       "Glioblastoma",
-      13
-    ],
-    [
-      "Parkinson's disease",
-      13
+      14
     ]
   ],
   "top_targets": [
     [
       "TNF",
-      106
+      122
     ],
     [
       "TP53",
-      30
+      36
     ],
     [
       "PI3K",
-      27
+      31
     ],
     [
       "mTOR",
-      26
+      30
     ],
     [
       "EGFR",
-      25
+      27
     ],
     [
       "IL6",
-      21
+      24
     ],
     [
       "ESR1",
-      15
-    ],
-    [
-      "ACHE",
-      13
+      16
     ],
     [
       "APOE",
+      16
+    ],
+    [
+      "ACHE",
       13
     ],
     [
@@ -151,6 +151,10 @@
     ],
     [
       "BCL2",
+      12
+    ],
+    [
+      "ERBB2",
       11
     ],
     [
@@ -158,62 +162,66 @@
       11
     ],
     [
+      "WNT",
+      11
+    ],
+    [
+      "PARP1",
+      11
+    ],
+    [
+      "IL17A",
+      10
+    ],
+    [
       "JAK1",
+      10
+    ],
+    [
+      "COX2",
       10
     ],
     [
       "STAT3",
       10
-    ],
-    [
-      "MYC",
-      10
-    ],
-    [
-      "KRAS",
-      10
-    ],
-    [
-      "HMGCR",
-      10
-    ],
-    [
-      "IL33",
-      9
-    ],
-    [
-      "WNT",
-      9
     ]
   ],
   "top_drugs": [
     [
       "IL-17",
-      92
+      102
     ],
     [
       "insulin",
-      49
+      65
     ],
     [
       "metformin",
-      31
+      33
     ],
     [
       "sirolimus",
-      22
+      23
     ],
     [
       "statins",
-      20
-    ],
-    [
-      "EP300",
-      17
+      22
     ],
     [
       "IL-18",
-      15
+      19
+    ],
+    [
+      "EP300",
+      18
+    ],
+    [
+      "IL-13",
+      14
+    ],
+    [
+      "MB-231",
+      13
     ],
     [
       "methotrexate",
@@ -222,14 +230,6 @@
     [
       "gefitinib",
       13
-    ],
-    [
-      "IL-13",
-      12
-    ],
-    [
-      "MB-231",
-      11
     ],
     [
       "IL-33",
@@ -241,6 +241,14 @@
     ],
     [
       "olaparib",
+      10
+    ],
+    [
+      "IL-23",
+      9
+    ],
+    [
+      "celecoxib",
       9
     ],
     [
@@ -248,23 +256,15 @@
       8
     ],
     [
+      "donepezil",
+      7
+    ],
+    [
+      "trastuzumab",
+      7
+    ],
+    [
       "baricitinib",
-      7
-    ],
-    [
-      "ruxolitinib",
-      7
-    ],
-    [
-      "IL-23",
-      7
-    ],
-    [
-      "valproate",
-      7
-    ],
-    [
-      "dupilumab",
       7
     ]
   ]

@@ -11,7 +11,7 @@ import os
 import re
 from collections import Counter, defaultdict
 
-from lexicons_v8 import DISEASES, DRUGS, TARGETS
+from lexicons_v9 import DISEASES, DRUGS, TARGETS
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(BASE, "raw")

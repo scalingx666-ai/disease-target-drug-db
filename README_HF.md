@@ -1,5 +1,5 @@
 ---
-pretty_name: Disease–Target–Drug Literature Corpus v8
+pretty_name: Disease–Target–Drug Literature Corpus v9
 license: cc-by-4.0
 language:
 - en
@@ -14,26 +14,26 @@ size_categories:
 - 10K<n<100K
 configs:
 - config_name: papers
-  data_files: data/papers_v8.csv
+  data_files: data/papers_v9.csv
 - config_name: triples
-  data_files: data/triples_v8.csv
+  data_files: data/triples_v9.csv
 - config_name: candidates
-  data_files: data/candidates_v8.csv
+  data_files: data/candidates_v9.csv
 - config_name: queries
-  data_files: data/queries_v8.csv
+  data_files: data/queries_v9.csv
 - config_name: methods
-  data_files: data/methods_v8.csv
+  data_files: data/methods_v9.csv
 ---
 
-# Disease–Target–Drug Literature Corpus v8
+# Disease–Target–Drug Literature Corpus v9
 
-> **Snapshot: 2026-12-10** · **31,899 unique papers** · **35 curated triples** · **854 auto-nominated candidates** · 12 new disease-area queries
+> **Snapshot: 2026-12-10** · **36,104 unique papers** · **43 curated triples** · **978 auto-nominated candidates** · 12 new disease-area queries
 >
-> v8 adds **4,721 papers** (4,719 Europe PMC + 2 arXiv) and **166 candidates** on top of v7. **Paper count is not triple count.**
+> v9 adds **4,205 papers** and **124 candidates** on top of v8, plus **8 manually curated triples** in previously thin disease areas. **Paper count is not triple count.**
 
-[![Papers](https://img.shields.io/badge/papers-31%2C899-blue)](#what-is-inside)
-[![Curated](https://img.shields.io/badge/curated%20triples-35-green)](#curated-triples-35)
-[![Candidates](https://img.shields.io/badge/auto%20candidates-854-orange)](#auto-nominated-candidates)
+[![Papers](https://img.shields.io/badge/papers-36%2C104-blue)](#what-is-inside)
+[![Curated](https://img.shields.io/badge/curated%20triples-43-green)](#curated-triples-43)
+[![Candidates](https://img.shields.io/badge/auto%20candidates-978-orange)](#auto-nominated-candidates)
 [![License](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](LICENSE)
 
 ## The one-paragraph result
@@ -44,7 +44,7 @@ The honest answer is still:
 
 > **Only one triad reaches A+ end-to-end evidence: IPF → TNIK → rentosertib (ISM001-055), PMID 40461817, DOI 10.1038/s41591-025-03743-2.** Generative AI target discovery → generative chemistry → preclinical validation → randomized phase 2a.
 
-Everything else is earlier-stage, preclinical, Mendelian-randomization, network-pharmacology, or in-silico evidence. The **854 candidates are nominations, not validated triples**. Do not treat abstract co-occurrence as a finding.
+Everything else is earlier-stage, preclinical, Mendelian-randomization, network-pharmacology, or in-silico evidence. The **978 candidates are nominations, not validated triples**. Do not treat abstract co-occurrence as a finding.
 
 ## Version history
 
@@ -56,93 +56,94 @@ Everything else is earlier-stage, preclinical, Mendelian-randomization, network-
 | v5 | 18,840 | 35 | 473 | 10 disease domains |
 | v6 | 22,204 | 35 | 565 | added cardio / resp / GI / psych / eye / skin / renal / rare / bone / aging |
 | v7 | 27,178 | 35 | 688 | pages 3–4 of the same 10 domains |
-| **v8** | **31,899** | **35** | **854** | **infectious / NTD / pediatric / women / urology / hep-GI / neuro / heme / derm / eye-ENT / oral / rare** |
+| v8 | 31,899 | 35 | 854 | infectious / NTD / pediatric / women / urology / hep-GI / neuro / heme / derm / eye-ENT / oral / rare |
+| **v9** | **36,104** | **43** | **978** | **pain / sleep / addiction / allergy-autoimmune / critical care / geriatric / endocrine / cardio / resp / bone / derm / rare-metabolic** |
 
 ## What is inside
 
 ```text
 data/
-  disease_target_drug_v8.db      # SQLite, 99 MiB
-  papers_v8.csv                  # 31,899 rows
-  triples_v8.csv                 # 35 curated triples
-  candidates_v8.csv              # 854 auto candidates
-  queries_v8.csv                 # 71 search queries
-  methods_v8.csv                 # 5 method papers
-  corpus_stats_v8.json
+  disease_target_drug_v9.db.gz   # SQLite, 112 MiB raw, gzipped for GitHub
+  papers_v9.csv                  # 36,104 rows
+  triples_v9.csv                 # 43 curated triples
+  candidates_v9.csv              # 978 auto candidates
+  queries_v9.csv                 # 54 unique query rows
+  methods_v9.csv                 # 5 method papers
+  corpus_stats_v9.json
 corpus/
-  corpus_v8.jsonl                # 31,875 classified records
-  candidates_v8.jsonl            # candidate records with evidence sentence
+  corpus_v9.jsonl                # 36,078 classified records (90 MiB)
+  candidates_v9.jsonl            # candidate records with evidence sentence
 index/
-  seen_index/                    # 31,899 x 65,536 hashed TF-IDF matrix
+  seen_index/                    # 36,104 x 65,536 hashed TF-IDF matrix (59 MiB)
 raw/
-  epmc_v8.jsonl                  # 4,719 new Europe PMC records
-  arxiv_v8.jsonl                 # 2 new arXiv records
-  queries_v8.json                # v8 query log and filter counts
+  epmc_v9.jsonl                  # 4,146 new Europe PMC records
+  arxiv_v9.jsonl                 # 62 new arXiv records
+  queries_v9.json                # v9 query log and filter counts
 scripts/
-  fetch_v8.py                    # 12 new disease-area queries + seen-index filter
-  build_corpus_fast.py           # classify only new records, reuse v7 corpus
-  build_v8_db.py                 # SQLite / CSV builder
-  lexicons_v8.py                 # 61 new diseases, 106 new targets, 158 new drugs
+  fetch_v9.py                    # 12 new disease-area queries + seen-index filter
+  build_corpus_fast_v9.py        # classify only new records, reuse v8 corpus
+  build_v9_db.py                 # SQLite / CSV builder
+  lexicons_v9.py                 # +19 diseases, +7 targets, +8 drugs
+  curated_v9.py                  # 8 new curated triples
   seen_index.py
 ```
+
+> GitHub carries `data/disease_target_drug_v9.db.gz` because the raw DB is **112 MiB**, above GitHub's 100 MiB file limit. The uncompressed DB is on Hugging Face and the v9 release asset. `gunzip -c data/disease_target_drug_v9.db.gz > disease_target_drug_v9.db` restores it.
 
 ## Corpus composition
 
 | Dimension | Count |
 |---|---:|
-| Unique papers | **31,899** |
-| Europe PMC | 30,387 |
-| arXiv | 1,488 |
-| v2-only records | 24 |
-| Journal articles | 15,474 |
-| Reviews | 12,242 |
-| Preprints | 4,183 |
-| T1 | 4,581 |
-| T2 | 23,135 |
-| Preprint tier | 4,183 |
+| Unique papers | **36,104** |
+| Europe PMC | 34,530 |
+| arXiv | 1,548 |
+| v2-only / curated-only | 26 |
+| Journal articles | 17,853 |
+| Reviews | 13,946 |
+| Preprints | 4,305 |
+| T1 | 5,395 |
+| T2 | 26,404 |
+| Preprint tier | 4,305 |
 
-The `E_broad` Europe PMC query alone returns **151,709** records. v8 covers about **21.0%** of that broad query. This is a progress indicator, not a claim of completeness.
+The `E_broad` Europe PMC query returns **151,709** records. v9 covers about **23.8%** of that broad query. This is a progress indicator, not a claim of completeness.
 
-## v8 expansion
+## v9 expansion
 
-v8 adds 12 queries aimed at disease areas that were thin or absent in v5–v7:
+v9 adds 12 Europe PMC queries aimed at disease areas that were still thin in v6–v8. Each query fetches up to four 500-record pages, filtered against the v8 seen-index.
 
-| Query | Europe PMC hits | New papers |
+| Query | Europe PMC hits | Accepted records (tags overlap) |
 |---|---:|---:|
-| `E_infectious_ai` — influenza, RSV, dengue, Zika, Ebola, AMR, aspergillosis, candidiasis | 11,904 | 337 |
-| `E_ntd_ai` — leishmaniasis, Chagas, schistosomiasis, filariasis, onchocerciasis, HAT, Buruli, trachoma | 2,326 | 683 |
-| `E_peds_ai` — pediatric cancer, neuroblastoma, medulloblastoma, congenital heart, neonatal sepsis | 6,785 | 448 |
-| `E_women_ai` — endometriosis, PCOS, preeclampsia, fibroids, menopause, POI | 3,718 | 480 |
-| `E_urology_ai` — BPH, interstitial cystitis, kidney stones, IgA nephropathy, ADPKD, FSGS | 1,864 | 442 |
-| `E_hep_gi2_ai` — PBC, PSC, autoimmune hepatitis, pancreatitis, celiac, EoE | 2,049 | 422 |
-| `E_neuro2_ai` — Huntington, FTD, LBD, vascular dementia, TBI, SCI, MG, GBS | 6,048 | 343 |
-| `E_heme_ai` — sickle cell, thalassemia, hemophilia, VTE, aplastic anemia, MDS, MPN | 3,284 | 458 |
-| `E_derm2_ai` — vitiligo, alopecia areata, HS, chronic wound, keloid, urticaria | 1,535 | 353 |
-| `E_eye_ent_ai` — uveitis, retinitis pigmentosa, dry eye, hearing loss, tinnitus, CRS | 2,638 | 267 |
-| `E_oral_ai` — periodontitis, oral cancer, OSCC, TMJ disorder | 3,593 | 576 |
-| `E_rare2_ai` — sarcoidosis, amyloidosis, Behcet, IgG4-RD, mastocytosis, vasculitis, aortic aneurysm, lymphedema | 4,776 | 291 |
+| `E_pain_ai` | 4,207 | 754 |
+| `E_sleep_ai` | 2,237 | 950 |
+| `E_addiction_psych_ai` | 5,311 | 538 |
+| `E_allergy_autoimmune_ai` | 6,515 | 275 |
+| `E_critical_ai` | 11,141 | 389 |
+| `E_geriatric_ai` | 23,182 | 171 |
+| `E_endocrine_ai` | 16,016 | 310 |
+| `E_cardio2_ai` | 15,020 | 183 |
+| `E_resp2_ai` | 9,599 | 235 |
+| `E_bone_ai` | 14,613 | 182 |
+| `E_derm_ai2` | 17,650 | 291 |
+| `E_rare_metab_ai` | 896 | 374 |
+| `A_v9_biomed` (arXiv) | — | 62 |
+| `A_v9_ml` (arXiv) | — | 0 |
 
-The expanded lexicons add **61 diseases, 106 targets, and 158 drugs**, including antiviral, antimycobacterial, antimalarial, NTD, pediatric, hematology, and rare-disease terms.
+The v9 batch checked **22,896** records, reduced to **15,315** exact-unique records, and accepted **4,208** new papers (**4,146** Europe PMC + **62** arXiv). After cross-query dedupe against v8, the corpus gains **4,203** records; the database gains **4,205** papers including curated-only records.
 
-## v8 fetch and deduplication
-
-| Step | Count |
+| Filter step | Count |
 |---|---:|
-| Records checked | 12,000 |
-| Exact-unique before seen-index | 10,185 |
-| Accepted new papers | **4,721** |
-| Europe PMC accepted | 4,719 |
-| arXiv accepted | 2 |
-| Missing title / abstract | 558 |
-| Exact DOI duplicate | 4,858 |
-| Exact title duplicate | 43 |
-| Exact PMID duplicate | 2 |
-| Vector near-duplicate (cosine ≥ 0.90) | 5 |
-| Cross-query / within-page exact duplicate | ~1,815 |
+| Records checked | 22,896 |
+| Exact-unique before seen-index | 15,315 |
+| Accepted new papers | **4,208** |
+| Exact DOI duplicate | 9,896 |
+| Exact title duplicate | 88 |
+| Exact PMID duplicate | 9 |
+| Vector near-duplicate (cosine ≥ 0.90) | 10 |
+| Missing title / abstract | 1,166 |
 
-The exact DOI/PMID/title keys still do almost all the work. The vector layer only removes five near-duplicates.
+The expanded lexicon adds **19 diseases, 7 targets, and 8 drugs**, including LolE/LolCDE, DNA gyrase, SERPINB9, CRY1, abaucin, enterololin, aldoxorubicin, azilsartan, mebendazole, withaferin A, lubiprostone, and dihydroergotamine.
 
-## Curated triples (35)
+## Curated triples (43)
 
 Grades are evidence grades, not drug efficacy grades.
 
@@ -151,45 +152,53 @@ Grades are evidence grades, not drug efficacy grades.
 - **B+ / B / B-**: preclinical, MR, network, or early clinical evidence.
 - **C**: in-silico only.
 
-| # | Disease | Target | Drug | Grade | Stage | Paper |
-|---|---|---|---|---|---|---|
-| 1 | Idiopathic pulmonary fibrosis | TNIK | rentosertib (ISM001-055) | **A+** | Phase IIa completed | Xu Z et al., *Nature medicine* 2025; [PMID 40461817](https://pubmed.ncbi.nlm.nih.gov/40461817/) |
-| 2 | COVID-19 | AAK1 (NAK family) | baricitinib | **A** | Approved/authorized for COVID-19 | Justin Stebbing et al., *EMBO Molecular Medicine* 2020; [PMID 32473600](https://pubmed.ncbi.nlm.nih.gov/32473600/) |
-| 3 | Psoriasis | TYK2 | deucravacitinib | **A** | Approved | Shuai Yuan et al., *EBioMedicine* 2023; [PMID 36842216](https://pubmed.ncbi.nlm.nih.gov/36842216/) |
-| 4 | Asthma | IL4R | dupilumab | **A-** | Approved | Yuhan Jiang et al., *Journal of Translational Medicine* 2024; [PMID 39472987](https://pubmed.ncbi.nlm.nih.gov/39472987/) |
-| 5 | Breast cancer (ER+/RB-deficient) | PRMT5 | pemrametostat | **A-** | Phase I/II | Chang-Ching Lin et al., *Nature Communications* 2024; [PMID 38480701](https://pubmed.ncbi.nlm.nih.gov/38480701/) |
-| 6 | Breast cancer (TNBC, sacituzumab-resistant) | PI3K-AKT signaling | alpelisib (+ sacituzumab govitecan) | **A-** | Preclinical | Liu F et al., *Cell reports. Medicine* 2026; [PMID 43085346](https://pubmed.ncbi.nlm.nih.gov/43085346/) |
-| 7 | Breast cancer (tamoxifen-resistant, ER+) | ESR1 (ERalpha) | bufalin | **A-** | Preclinical | Shilong Jiang et al., *Nature Communications* 2025; [PMID 40846852](https://pubmed.ncbi.nlm.nih.gov/40846852/) |
-| 8 | COVID-19 | IL6R | tocilizumab | **A-** | Approved/authorized | Chong Fu et al., *Frontiers in Immunology* 2024; [PMID 39229261](https://pubmed.ncbi.nlm.nih.gov/39229261/) |
-| 9 | Multiple cancers (melanoma, colorectal, monoblastic leukemia) | GPNMB | GPNMB-directed CAR T cells | **A-** | Preclinical | Daniel J. Baker et al., *Cell* 2026; [PMID 42349383](https://pubmed.ncbi.nlm.nih.gov/42349383/) |
-| 10 | Rheumatoid arthritis | IL6R | tocilizumab | **A-** | Approved | Chong Fu et al., *Frontiers in Immunology* 2024; [PMID 39229261](https://pubmed.ncbi.nlm.nih.gov/39229261/) |
-| 11 | Alzheimer's disease | GLS (glutaminase) | crizotinib (plus 7 candidates) | **B+** | Preclinical | Abdulahad Bayraktar et al., *Journal of Translational Medicine* 2023; [PMID 37210557](https://pubmed.ncbi.nlm.nih.gov/37210557/) |
-| 12 | Coronary artery disease | PCSK9 | evolocumab | **B+** | Approved | Yongho Jee et al., *Lipids in Health and Disease* 2025; [PMID 40082904](https://pubmed.ncbi.nlm.nih.gov/40082904/) |
-| 13 | Coronary artery disease | HMGCR | atorvastatin | **B+** | Approved | Yongho Jee et al., *Lipids in Health and Disease* 2025; [PMID 40082904](https://pubmed.ncbi.nlm.nih.gov/40082904/) |
-| 14 | Coronary artery disease | IL6R | tocilizumab | **B+** | Repurposing hypothesis | Daniel I. Swerdlow et al., *The Lancet* 2012; [PMID 22421340](https://pubmed.ncbi.nlm.nih.gov/22421340/) |
-| 15 | Hepatocellular carcinoma | CDK20 | ISM042-2-048 | **B+** | Preclinical | Feng Ren et al., *Chemical Science* 2023; [PMID 36794205](https://pubmed.ncbi.nlm.nih.gov/36794205/) |
-| 16 | Osteoarthritis | CTSS / NOS1 (MR proxy SLC7A11) | riluzole | **B+** | Preclinical | Kun Liu et al., *Drug Design, Development and Therapy* 2026; [PMID 41993107](https://pubmed.ncbi.nlm.nih.gov/41993107/) |
-| 17 | Osteoporosis | SOST (sclerostin) | romosozumab | **B+** | Approved | Jie Zheng et al., *Journal of Bone and Mineral Research* 2019; [PMID 31170332](https://pubmed.ncbi.nlm.nih.gov/31170332/) |
-| 18 | Sepsis | PFKFB2 | indole-3-lactic acid (ILA) | **B+** | Preclinical | Jun Liu et al., *Frontiers in Immunology* 2025; [PMID 40761792](https://pubmed.ncbi.nlm.nih.gov/40761792/) |
-| 19 | Alzheimer's disease (TDP-43) | TYK2 | deucravacitinib | **B** | Preclinical | König LE et al., *bioRxiv* 2024; [PMID 38895380](https://pubmed.ncbi.nlm.nih.gov/38895380/) |
-| 20 | Aortic valve disease / calcific aortic valve stenosis | NOTCH1 (network); drug target ESRRA | XCT790 | **B** | Preclinical | Christina V. Theodoris et al., *Science* 2021; [PMID 33303684](https://pubmed.ncbi.nlm.nih.gov/33303684/) |
-| 21 | Idiopathic pulmonary fibrosis | IL6R | tocilizumab | **B** | Repurposing hypothesis | Chong Fu et al., *Frontiers in Immunology* 2024; [PMID 39229261](https://pubmed.ncbi.nlm.nih.gov/39229261/) |
-| 22 | Parkinson's disease | LRRK2 | C-298 | **B** | Preclinical | Xiaoqing Gong et al., *Journal of Chemical Information and Modeling* 2026; [PMID 42187161](https://pubmed.ncbi.nlm.nih.gov/42187161/) |
-| 23 | Parkinson's disease | IL6R | tocilizumab | **B** | Repurposing hypothesis | Chong Fu et al., *Frontiers in Immunology* 2024; [PMID 39229261](https://pubmed.ncbi.nlm.nih.gov/39229261/) |
-| 24 | Type 2 diabetes | IL6R | tocilizumab | **B** | Repurposing hypothesis | Chong Fu et al., *Frontiers in Immunology* 2024; [PMID 39229261](https://pubmed.ncbi.nlm.nih.gov/39229261/) |
-| 25 | Amyotrophic lateral sclerosis | KATP channel (network-predicted) | diazoxide | **B-** | Preclinical | Mucen Yu et al., *npj Systems Biology and Applications* 2024; [PMID 39500920](https://pubmed.ncbi.nlm.nih.gov/39500920/) |
-| 26 | Amyotrophic lateral sclerosis | EGFR (network-predicted) | gefitinib | **B-** | Preclinical | Mucen Yu et al., *npj Systems Biology and Applications* 2024; [PMID 39500920](https://pubmed.ncbi.nlm.nih.gov/39500920/) |
-| 27 | COVID-19 | PARP1 | CVL218 | **B-** | Phase I | Yiyue Ge et al., *Signal Transduction and Targeted Therapy* 2021; [PMID 33895786](https://pubmed.ncbi.nlm.nih.gov/33895786/) |
-| 28 | Inflammatory bowel disease (UC/CD) | PRKAB1 (AMPK beta1) | PRKAB1-specific agonist (tool compound) | **B-** | Preclinical | Debashis Sahoo et al., *Nature Communications* 2021; [PMID 34253728](https://pubmed.ncbi.nlm.nih.gov/34253728/) |
-| 29 | MASLD / MASH | GIPR | tirzepatide | **B-** | Repurposing hypothesis | Ran Yan et al., *Liver International* 2025; [PMID 39487684](https://pubmed.ncbi.nlm.nih.gov/39487684/) |
-| 30 | Malignant pleural mesothelioma | BUB1 | BAY-1816032 | **B-** | Preclinical | Ece Cakiroglu et al., *Cell Death & Disease* 2025; [PMID 40180891](https://pubmed.ncbi.nlm.nih.gov/40180891/) |
-| 31 | Pan-cancer (LUAD, BLCA, READ) | HDAC1 (class I HDAC) | TC-H-106 | **B-** | Preclinical | Tong S et al., *Preprint* 2026; [DOI](https://doi.org/10.64898/2026.04.22.720196) |
-| 32 | Pancreatic cancer | EGFR | EGFPAN_EMBS | **B-** | Preclinical | Nayarisseri A et al., *Research Square preprint* 2026; [DOI](https://doi.org/10.21203/rs.3.rs-10394274/v1) |
-| 33 | Glioblastoma | PTGS2 (COX-2) | aspirin | **C** | In silico | Ma C et al., *Preprint* 2026; [DOI](https://doi.org/10.64898/2026.06.01.26354602) |
-| 34 | Gout | AKT1 | T-614 (iguratimod) | **C** | In silico | Zeng H et al., *ACS omega* 2026; [PMID 42396032](https://pubmed.ncbi.nlm.nih.gov/42396032/) |
-| 35 | Major depressive disorder (COVID-19-related) | TFCP2 (hub gene) | trichostatin A | **C** | In silico | Shaojun Chen et al., *Frontiers in Pharmacology* 2025; [PMID 40918512](https://pubmed.ncbi.nlm.nih.gov/40918512/) |
+| # | Disease | Target | Drug | Grade | Stage | Version | Paper |
+|---|---|---|---|---|---|---|---|
+| 1 | Idiopathic pulmonary fibrosis | TNIK | rentosertib (ISM001-055) | **A+** | Phase IIa completed |  | Xu Z et al. *Nature medicine* 2025; [PMID 40461817](https://pubmed.ncbi.nlm.nih.gov/40461817/) |
+| 2 | COVID-19 | AAK1 (NAK family) | baricitinib | **A** | Approved/authorized for COVID-19 |  | Justin Stebbing et al. *EMBO Molecular Medicine* 2020; [PMID 32473600](https://pubmed.ncbi.nlm.nih.gov/32473600/) |
+| 3 | Psoriasis | TYK2 | deucravacitinib | **A** | Approved |  | Shuai Yuan et al. *EBioMedicine* 2023; [PMID 36842216](https://pubmed.ncbi.nlm.nih.gov/36842216/) |
+| 4 | Acinetobacter baumannii infection | LolE | abaucin | **A-** | Preclinical | v9 | Liu G et al. *Nature Chemical Biology* 2023; [PMID 37231267](https://pubmed.ncbi.nlm.nih.gov/37231267/) |
+| 5 | Asthma | IL4R | dupilumab | **A-** | Approved |  | Yuhan Jiang et al. *Journal of Translational Medicine* 2024; [PMID 39472987](https://pubmed.ncbi.nlm.nih.gov/39472987/) |
+| 6 | Breast cancer (ER+/RB-deficient) | PRMT5 | pemrametostat | **A-** | Phase I/II |  | Chang-Ching Lin et al. *Nature Communications* 2024; [PMID 38480701](https://pubmed.ncbi.nlm.nih.gov/38480701/) |
+| 7 | Breast cancer (tamoxifen-resistant, ER+) | ESR1 (ERalpha) | bufalin | **A-** | Preclinical |  | Shilong Jiang et al. *Nature Communications* 2025; [PMID 40846852](https://pubmed.ncbi.nlm.nih.gov/40846852/) |
+| 8 | Breast cancer (TNBC, sacituzumab-resistant) | PI3K-AKT signaling | alpelisib (+ sacituzumab govitecan) | **A-** | Preclinical |  | Liu F et al. *Cell reports. Medicine* 2026; [PMID 43085346](https://pubmed.ncbi.nlm.nih.gov/43085346/) |
+| 9 | COVID-19 | IL6R | tocilizumab | **A-** | Approved/authorized |  | Chong Fu et al. *Frontiers in Immunology* 2024; [PMID 39229261](https://pubmed.ncbi.nlm.nih.gov/39229261/) |
+| 10 | Multiple cancers (melanoma, colorectal, monoblastic leukemia) | GPNMB | GPNMB-directed CAR T cells | **A-** | Preclinical |  | Daniel J. Baker et al. *Cell* 2026; [PMID 42349383](https://pubmed.ncbi.nlm.nih.gov/42349383/) |
+| 11 | Rheumatoid arthritis | IL6R | tocilizumab | **A-** | Approved |  | Chong Fu et al. *Frontiers in Immunology* 2024; [PMID 39229261](https://pubmed.ncbi.nlm.nih.gov/39229261/) |
+| 12 | Adherent-invasive Escherichia coli infection | LolCDE complex | enterololin | **B+** | Preclinical | v9 | Catacutan DB et al. *Nature microbiology* 2025; [PMID 41044363](https://pubmed.ncbi.nlm.nih.gov/41044363/) |
+| 13 | Alzheimer's disease | GLS (glutaminase) | crizotinib (plus 7 candidates) | **B+** | Preclinical |  | Abdulahad Bayraktar et al. *Journal of Translational Medicine* 2023; [PMID 37210557](https://pubmed.ncbi.nlm.nih.gov/37210557/) |
+| 14 | Coronary artery disease | HMGCR | atorvastatin | **B+** | Approved |  | Yongho Jee et al. *Lipids in Health and Disease* 2025; [PMID 40082904](https://pubmed.ncbi.nlm.nih.gov/40082904/) |
+| 15 | Coronary artery disease | IL6R | tocilizumab | **B+** | Repurposing hypothesis |  | Daniel I. Swerdlow et al. *The Lancet* 2012; [PMID 22421340](https://pubmed.ncbi.nlm.nih.gov/22421340/) |
+| 16 | Coronary artery disease | PCSK9 | evolocumab | **B+** | Approved |  | Yongho Jee et al. *Lipids in Health and Disease* 2025; [PMID 40082904](https://pubmed.ncbi.nlm.nih.gov/40082904/) |
+| 17 | Hepatocellular carcinoma | CDK20 | ISM042-2-048 | **B+** | Preclinical |  | Feng Ren et al. *Chemical Science* 2023; [PMID 36794205](https://pubmed.ncbi.nlm.nih.gov/36794205/) |
+| 18 | Osteoarthritis | CTSS / NOS1 (MR proxy SLC7A11) | riluzole | **B+** | Preclinical |  | Kun Liu et al. *Drug Design, Development and Therapy* 2026; [PMID 41993107](https://pubmed.ncbi.nlm.nih.gov/41993107/) |
+| 19 | Osteoporosis | SOST (sclerostin) | romosozumab | **B+** | Approved |  | Jie Zheng et al. *Journal of Bone and Mineral Research* 2019; [PMID 31170332](https://pubmed.ncbi.nlm.nih.gov/31170332/) |
+| 20 | Sepsis | PFKFB2 | indole-3-lactic acid (ILA) | **B+** | Preclinical |  | Jun Liu et al. *Frontiers in Immunology* 2025; [PMID 40761792](https://pubmed.ncbi.nlm.nih.gov/40761792/) |
+| 21 | Alzheimer's disease (TDP-43) | TYK2 | deucravacitinib | **B** | Preclinical |  | König LE et al. *bioRxiv* 2024; [PMID 38895380](https://pubmed.ncbi.nlm.nih.gov/38895380/) |
+| 22 | Aortic valve disease / calcific aortic valve stenosis | NOTCH1 (network); drug target ESRRA | XCT790 | **B** | Preclinical |  | Christina V. Theodoris et al. *Science* 2021; [PMID 33303684](https://pubmed.ncbi.nlm.nih.gov/33303684/) |
+| 23 | Autosomal dominant polycystic kidney disease | Tubulin polymerisation | mebendazole | **B** | Preclinical | v9 | Brownjohn PW et al. *Frontiers in pharmacology* 2024; [PMID 38846086](https://pubmed.ncbi.nlm.nih.gov/38846086/) |
+| 24 | Idiopathic pulmonary fibrosis | IL6R | tocilizumab | **B** | Repurposing hypothesis |  | Chong Fu et al. *Frontiers in Immunology* 2024; [PMID 39229261](https://pubmed.ncbi.nlm.nih.gov/39229261/) |
+| 25 | Parkinson's disease | IL6R | tocilizumab | **B** | Repurposing hypothesis |  | Chong Fu et al. *Frontiers in Immunology* 2024; [PMID 39229261](https://pubmed.ncbi.nlm.nih.gov/39229261/) |
+| 26 | Parkinson's disease | LRRK2 | C-298 | **B** | Preclinical |  | Xiaoqing Gong et al. *Journal of Chemical Information and Modeling* 2026; [PMID 42187161](https://pubmed.ncbi.nlm.nih.gov/42187161/) |
+| 27 | Periodontitis | SERPINB9 | azilsartan medoxomil | **B** | Preclinical | v9 | Zhang K et al. *International immunopharmacology* 2026; [PMID 41864017](https://pubmed.ncbi.nlm.nih.gov/41864017/) |
+| 28 | Tuberculosis | DNA gyrase | aldoxorubicin | **B** | Preclinical | v9 | Zheng S et al. *Briefings in bioinformatics* 2024; [PMID 39737570](https://pubmed.ncbi.nlm.nih.gov/39737570/) |
+| 29 | Type 2 diabetes | IL6R | tocilizumab | **B** | Repurposing hypothesis |  | Chong Fu et al. *Frontiers in Immunology* 2024; [PMID 39229261](https://pubmed.ncbi.nlm.nih.gov/39229261/) |
+| 30 | Amyotrophic lateral sclerosis | EGFR (network-predicted) | gefitinib | **B-** | Preclinical |  | Mucen Yu et al. *npj Systems Biology and Applications* 2024; [PMID 39500920](https://pubmed.ncbi.nlm.nih.gov/39500920/) |
+| 31 | Amyotrophic lateral sclerosis | KATP channel (network-predicted) | diazoxide | **B-** | Preclinical |  | Mucen Yu et al. *npj Systems Biology and Applications* 2024; [PMID 39500920](https://pubmed.ncbi.nlm.nih.gov/39500920/) |
+| 32 | Circadian rhythm disorder | CRY1 | dihydroergotamine | **B-** | Preclinical | v9 | Cai L et al. *Molecular diversity* 2026; [PMID 42423922](https://pubmed.ncbi.nlm.nih.gov/42423922/) |
+| 33 | COVID-19 | PARP1 | CVL218 | **B-** | Phase I |  | Yiyue Ge et al. *Signal Transduction and Targeted Therapy* 2021; [PMID 33895786](https://pubmed.ncbi.nlm.nih.gov/33895786/) |
+| 34 | Inflammatory bowel disease (UC/CD) | PRKAB1 (AMPK beta1) | PRKAB1-specific agonist (tool compound) | **B-** | Preclinical |  | Debashis Sahoo et al. *Nature Communications* 2021; [PMID 34253728](https://pubmed.ncbi.nlm.nih.gov/34253728/) |
+| 35 | Liver fibrosis | TGF-beta/PPAR signalling | withaferin A | **B-** | Preclinical | v9 | Qin Y et al. *Pharmaceuticals (Basel)* 2026; [PMID 41901341](https://pubmed.ncbi.nlm.nih.gov/41901341/) |
+| 36 | Malignant pleural mesothelioma | BUB1 | BAY-1816032 | **B-** | Preclinical |  | Ece Cakiroglu et al. *Cell Death & Disease* 2025; [PMID 40180891](https://pubmed.ncbi.nlm.nih.gov/40180891/) |
+| 37 | MASLD / MASH | GIPR | tirzepatide | **B-** | Repurposing hypothesis |  | Ran Yan et al. *Liver International* 2025; [PMID 39487684](https://pubmed.ncbi.nlm.nih.gov/39487684/) |
+| 38 | Pan-cancer (LUAD, BLCA, READ) | HDAC1 (class I HDAC) | TC-H-106 | **B-** | Preclinical |  | Tong S et al. *Preprint* 2026; [DOI](https://doi.org/10.64898/2026.04.22.720196) |
+| 39 | Pancreatic cancer | EGFR | EGFPAN_EMBS | **B-** | Preclinical |  | Nayarisseri A et al. *Research Square preprint* 2026; [DOI](https://doi.org/10.21203/rs.3.rs-10394274/v1) |
+| 40 | Tubulointerstitial fibrosis | TGF-beta/Smad-JAK/STAT signalling | lubiprostone | **B-** | Preclinical | v9 | Samantasinghar A et al. *Translational research : the journal of laboratory and clinical medicine* 2023; [PMID 37541485](https://pubmed.ncbi.nlm.nih.gov/37541485/) |
+| 41 | Glioblastoma | PTGS2 (COX-2) | aspirin | **C** | In silico |  | Ma C et al. *Preprint* 2026; [DOI](https://doi.org/10.64898/2026.06.01.26354602) |
+| 42 | Gout | AKT1 | T-614 (iguratimod) | **C** | In silico |  | Zeng H et al. *ACS omega* 2026; [PMID 42396032](https://pubmed.ncbi.nlm.nih.gov/42396032/) |
+| 43 | Major depressive disorder (COVID-19-related) | TFCP2 (hub gene) | trichostatin A | **C** | In silico |  | Shaojun Chen et al. *Frontiers in Pharmacology* 2025; [PMID 40918512](https://pubmed.ncbi.nlm.nih.gov/40918512/) |
 
-The full machine-readable table, including caveats and supporting paper IDs, is `data/triples_v8.csv`.
+The full machine-readable table, including caveats and supporting paper IDs, is `data/triples_v9.csv`. The eight v9 entries are marked `v9` in the Version column.
 
 ### The A+ case
 
@@ -199,98 +208,71 @@ The full machine-readable table, including caveats and supporting paper IDs, is 
 
 Nomination rule: one sentence containing disease + target + drug = 6 points; T1 +2; journal +1; ≥2 method families +1; document-level fallback = 3 points. `high ≥ 8`, `medium ≥ 5`, `low < 5`.
 
-**854 candidates: 127 high, 495 medium, 232 low.** v8 adds **166 candidates**, of which **42** fall in the newly added disease categories. The 40 highest-scoring high candidates are shown below; the complete list is `data/candidates_v8.csv`.
+**978 candidates: 143 high, 565 medium, 270 low.** v9 adds **124 candidates**. The table below shows the 22 highest-scoring **v9-only** high candidates; the complete list is `data/candidates_v9.csv`.
 
 | # | Disease | Target | Drug | Score | Paper |
 |---|---|---|---|---|---|
-| 1 | Age-related macular degeneration | TP53 | ARPE-19 | 10 | [PMID 41960189](https://pubmed.ncbi.nlm.nih.gov/41960189/) |
-| 2 | Alzheimer's disease | MAPT | sildenafil | 10 | [PMID 35572351](https://pubmed.ncbi.nlm.nih.gov/35572351/) |
-| 3 | Asthma | NOS2 | beclomethasone | 10 | [PMID 40443529](https://pubmed.ncbi.nlm.nih.gov/40443529/) |
-| 4 | Breast cancer | PI3K | sacituzumab | 10 | [PMID 43085346](https://pubmed.ncbi.nlm.nih.gov/43085346/) |
-| 5 | Colorectal cancer | KCNQ2 | ataluren | 10 | [PMID 42074061](https://pubmed.ncbi.nlm.nih.gov/42074061/) |
-| 6 | Idiopathic pulmonary fibrosis | IL33 | IL-33 | 10 | [PMID 41862476](https://pubmed.ncbi.nlm.nih.gov/41862476/) |
-| 7 | Idiopathic pulmonary fibrosis | TNIK | rentosertib | 10 | [PMID 40461817](https://pubmed.ncbi.nlm.nih.gov/40461817/) |
-| 8 | Melanoma | IGF1R | dapagliflozin | 10 | [PMID 41843384](https://pubmed.ncbi.nlm.nih.gov/41843384/) |
-| 9 | Multiple sclerosis | IL17A | niraparib | 10 | [PMID 40924614](https://pubmed.ncbi.nlm.nih.gov/40924614/) |
-| 10 | Non-small cell lung cancer | MAP2K1 | PD-198306 | 10 | [PMID 36499305](https://pubmed.ncbi.nlm.nih.gov/36499305/) |
-| 11 | Oral cancer | EGFR | EGFR-004 | 10 | [PMID 41540015](https://pubmed.ncbi.nlm.nih.gov/41540015/) |
-| 12 | Osteoarthritis | SOD1 | digoxin | 10 | [PMID 42814102](https://pubmed.ncbi.nlm.nih.gov/42814102/) |
-| 13 | Polycystic ovary syndrome | AMH | letrozole | 10 | [PMID 41389252](https://pubmed.ncbi.nlm.nih.gov/41389252/) |
-| 14 | Polycystic ovary syndrome | ESR1 | insulin | 10 | [PMID 42941737](https://pubmed.ncbi.nlm.nih.gov/42941737/) |
-| 15 | Sepsis | AMPK | IL-17 | 10 | [PMID 42291321](https://pubmed.ncbi.nlm.nih.gov/42291321/) |
-| 16 | Atopic dermatitis | IL18 | IL-18 | 9 | [PMID 42843327](https://pubmed.ncbi.nlm.nih.gov/42843327/) |
-| 17 | Bipolar disorder | PI3K | lithium | 9 | [PMID 41155319](https://pubmed.ncbi.nlm.nih.gov/41155319/) |
-| 18 | Leukemia | TNF | IL-17 | 9 | [PMID 42941839](https://pubmed.ncbi.nlm.nih.gov/42941839/) |
-| 19 | Psoriasis | TNF | IL-17 | 9 | [PMID 40414760](https://pubmed.ncbi.nlm.nih.gov/40414760/) |
-| 20 | Sarcoma | BRAF | sirolimus | 9 | [PMID 37334778](https://pubmed.ncbi.nlm.nih.gov/37334778/) |
-| 21 | Sepsis | GLS | AM-807 | 9 | [PMID 43103404](https://pubmed.ncbi.nlm.nih.gov/43103404/) |
-| 22 | Age-related macular degeneration | PI3K | ARPE-19 | 8 | [PMID 42804496](https://pubmed.ncbi.nlm.nih.gov/42804496/) |
-| 23 | Alzheimer's disease | ACHE | propranolol | 8 | [PMID 41322300](https://pubmed.ncbi.nlm.nih.gov/41322300/) |
-| 24 | Alzheimer's disease | ACHE | donepezil | 8 | [PMID 42912939](https://pubmed.ncbi.nlm.nih.gov/42912939/) |
-| 25 | Alzheimer's disease | PCSK9 | statins | 8 | [PMID 43021970](https://pubmed.ncbi.nlm.nih.gov/43021970/) |
-| 26 | Alzheimer's disease | SPP1 | insulin | 8 | [PMID 38809924](https://pubmed.ncbi.nlm.nih.gov/38809924/) |
-| 27 | Amyloidosis | JAK1 | upadacitinib | 8 | [PMID 42840039](https://pubmed.ncbi.nlm.nih.gov/42840039/) |
-| 28 | Ankylosing spondylitis | TNF | IL-17 | 8 | [PMID 43015834](https://pubmed.ncbi.nlm.nih.gov/43015834/) |
-| 29 | Ankylosing spondylitis | TNF | IL-17 | 8 | [PMID 40296690](https://pubmed.ncbi.nlm.nih.gov/40296690/) |
-| 30 | Asthma | IL13 | IL-13 | 8 | [PMID 42812201](https://pubmed.ncbi.nlm.nih.gov/42812201/) |
-| 31 | Asthma | IL33 | dexamethasone | 8 | [PMID 43077975](https://pubmed.ncbi.nlm.nih.gov/43077975/) |
-| 32 | Atherosclerosis | TNF | IL-17 | 8 | [PMID 41150817](https://pubmed.ncbi.nlm.nih.gov/41150817/) |
-| 33 | Breast cancer | ERBB2 | trastuzumab | 8 | [PMID 32318098](https://pubmed.ncbi.nlm.nih.gov/32318098/) |
-| 34 | Breast cancer | MAPT | raloxifene | 8 | [PMID 38251461](https://pubmed.ncbi.nlm.nih.gov/38251461/) |
-| 35 | Breast cancer | PI3K | MB-231 | 8 | [PMID 43063569](https://pubmed.ncbi.nlm.nih.gov/43063569/) |
-| 36 | Breast cancer | VEGFR2 | MB-231 | 8 | [PMID 42629463](https://pubmed.ncbi.nlm.nih.gov/42629463/) |
-| 37 | COVID-19 | REN | nifedipine | 8 | [PMID 34812146](https://pubmed.ncbi.nlm.nih.gov/34812146/) |
-| 38 | Chronic kidney disease | JAK1 | baricitinib | 8 | [PMID 41585231](https://pubmed.ncbi.nlm.nih.gov/41585231/) |
-| 39 | Chronic kidney disease | JAK2 | fedratinib | 8 | [PMID 41414679](https://pubmed.ncbi.nlm.nih.gov/41414679/) |
-| 40 | Chronic kidney disease | SLC5A2 | empagliflozin | 8 | [PMID 42195274](https://pubmed.ncbi.nlm.nih.gov/42195274/) |
+| 1 | Osteoarthritis | SOD1 | digoxin | 10 | [PMID 42814102](https://pubmed.ncbi.nlm.nih.gov/42814102/) |
+| 2 | Colorectal cancer | BRAF | pioglitazone | 9 | [PMID 42337553](https://pubmed.ncbi.nlm.nih.gov/42337553/) |
+| 3 | Sepsis | TP53 | IL-17 | 9 | [PMID 41019187](https://pubmed.ncbi.nlm.nih.gov/41019187/) |
+| 4 | Asthma | IL13 | IL-13 | 8 | [PMID 37735578](https://pubmed.ncbi.nlm.nih.gov/37735578/) |
+| 5 | Colorectal cancer | CEA | CA19-9 | 8 | [PMID 41783110](https://pubmed.ncbi.nlm.nih.gov/41783110/) |
+| 6 | Epilepsy | TLR4 | gabapentin | 8 | [PMID 41007696](https://pubmed.ncbi.nlm.nih.gov/41007696/) |
+| 7 | Gastric cancer | CTNNB1 | SNX-5422 | 8 | [PMID 42053674](https://pubmed.ncbi.nlm.nih.gov/42053674/) |
+| 8 | HIV infection | RdRp | remdesivir | 8 | [PMID 34052565](https://pubmed.ncbi.nlm.nih.gov/34052565/) |
+| 9 | Leukemia | CCL2 | thalidomide | 8 | [PMID 41005317](https://pubmed.ncbi.nlm.nih.gov/41005317/) |
+| 10 | Major depressive disorder | TGF-beta/PPAR signalling | pioglitazone | 8 | [PMID 27300265](https://pubmed.ncbi.nlm.nih.gov/27300265/) |
+| 11 | Neuropathic pain | CTSS | alectinib | 8 | [PMID 41069928](https://pubmed.ncbi.nlm.nih.gov/41069928/) |
+| 12 | Obesity | GLP1R | tirzepatide | 8 | [PMID 42902597](https://pubmed.ncbi.nlm.nih.gov/42902597/) |
+| 13 | Obesity | PI3K | insulin | 8 | [PMID 42588054](https://pubmed.ncbi.nlm.nih.gov/42588054/) |
+| 14 | Obstructive sleep apnea | PI3K | IL-17 | 8 | [PMID 40540134](https://pubmed.ncbi.nlm.nih.gov/40540134/) |
+| 15 | Osteoarthritis | CSF1R | IL-17 | 8 | [PMID 38774079](https://pubmed.ncbi.nlm.nih.gov/38774079/) |
+| 16 | Osteoarthritis | TNF | YKL-40 | 8 | [PMID 42045320](https://pubmed.ncbi.nlm.nih.gov/42045320/) |
+| 17 | Osteoporosis | IL33 | IL-33 | 8 | [PMID 41237669](https://pubmed.ncbi.nlm.nih.gov/41237669/) |
+| 18 | Osteoporosis | TNF | IL-17 | 8 | [PMID 42228211](https://pubmed.ncbi.nlm.nih.gov/42228211/) |
+| 19 | Psoriasis | IL23A | IL-23 | 8 | [PMID 42464288](https://pubmed.ncbi.nlm.nih.gov/42464288/) |
+| 20 | Sarcoma | TNF | IL-17 | 8 | [PMID 42630837](https://pubmed.ncbi.nlm.nih.gov/42630837/) |
+| 21 | Type 2 diabetes | COX2 | diflunisal | 8 | [PMID 25946000](https://pubmed.ncbi.nlm.nih.gov/25946000/) |
+| 22 | Type 2 diabetes | COX2 | insulin | 8 | [PMID 41029022](https://pubmed.ncbi.nlm.nih.gov/41029022/) |
 
 ### New-area candidates are especially noisy
 
-The new disease lexicons are broad, so many new-area candidates are false positives. Examples that should not be read as findings:
+The new disease lexicons are broad, so many v9 candidates are false positives. Examples that should not be read as findings:
 
-- `Respiratory syncytial virus infection / RdRp / micafungin` — micafungin is an antifungal.
-- `Leishmaniasis / IL10 / IL-12` — IL-12 is a cytokine, not a drug.
-- `Dry eye disease / AKT1 / MK-2206` — target/drug pair is plausible but the disease link needs full-text review.
-- `Oral cancer / EGFR / EGFR-004` — compound code, not an established drug.
-- `Influenza / HA / oseltamivir` — oseltamivir targets neuraminidase, not hemagglutinin.
-- `Dengue / TP53 / entrectinib` — entrectinib is a TRK/ROS1 inhibitor.
+- `HIV infection / RdRp / remdesivir` — HIV reverse transcriptase is not an RdRp; remdesivir is an HCV/RSV/COVID-19 nucleotide analogue.
+- `Osteoarthritis / SOD1 / digoxin` — SOD1 is an enzyme, digoxin a cardiac glycoside; the pair is not a validated OA mechanism.
+- `Epilepsy / TLR4 / gabapentin` — gabapentin's established target is the α2δ subunit of voltage-gated calcium channels, not TLR4.
+- `Obesity / GLP1R / tirzepatide` — the pair is real, but this is a known drug/target, not a new discovery.
+- `Osteoporosis / IL33 / IL-33` — drug name equals target.
 
 The high tier is a **review queue**, not an answer key.
-
-### Known v7 false positives still in the table
-
-- `Age-related macular degeneration / TP53 / ARPE-19` — ARPE-19 is a cell line.
-- `Idiopathic pulmonary fibrosis / IL33 / IL-33` — drug name equals target.
-- `Colorectal cancer / KCNQ2 / ataluren` — ataluren is a CFTR read-through drug.
-- `Melanoma / IGF1R / dapagliflozin` — dapagliflozin is an SGLT2 inhibitor.
-- `Breast cancer / MAPT / raloxifene` — MAPT is tau; raloxifene is an ER modulator.
-- `Breast cancer / PI3K / MB-231` — MB-231 is a cell line.
-- `Sepsis / AMPK / IL-17` — IL-17 is a pathway/cytokine, not a drug.
 
 ## Database schema
 
 | Table | Rows | Purpose |
 |---|---:|---|
-| `papers` | 31,899 | title, abstract, journal, year, PMID, DOI, arXiv ID, source, tier, type, lexicon hits |
-| `triples` | 35 | curated disease–target–drug evidence |
-| `candidate_triples` | 854 | auto nominations with evidence sentence |
-| `paper_triples` | 38 | curated triple ↔ paper links |
-| `queries` | 71 | search query, hit count, fetch log |
+| `papers` | 36,104 | title, abstract, journal, year, PMID, DOI, arXiv ID, source, tier, type, lexicon hits |
+| `triples` | 43 | curated disease–target–drug evidence |
+| `candidate_triples` | 978 | auto nominations with evidence sentence |
+| `paper_triples` | 46 | curated triple ↔ paper links |
+| `queries` | 54 | unique search queries, hit count, fetch log |
 | `methods` | 5 | method papers |
 
 ### Quick start
 
 ```bash
-sqlite3 data/disease_target_drug_v8.db
+gunzip -c data/disease_target_drug_v9.db.gz > /tmp/disease_target_drug_v9.db
+sqlite3 /tmp/disease_target_drug_v9.db
 ```
 
 ```sql
--- New v8 disease areas
+-- New v9 disease areas
 SELECT c.disease, c.target, c.drug, c.score, p.pmid, p.doi
 FROM candidate_triples c
 JOIN papers p ON p.paper_id = c.paper_id
-WHERE c.disease IN ('Leishmaniasis','Dengue','Neuroblastoma','Sickle cell disease',
-                    'Vitiligo','Uveitis','Oral cancer','Amyloidosis')
+WHERE c.disease IN ('Migraine','Insomnia','Heart failure','Sarcopenia',
+                    'Periodontitis','Tuberculosis','Liver fibrosis',
+                    'Circadian rhythm disorder')
 ORDER BY c.score DESC;
 
 -- All high-confidence candidates
@@ -311,7 +293,7 @@ Python:
 
 ```python
 import sqlite3
-con = sqlite3.connect("data/disease_target_drug_v8.db")
+con = sqlite3.connect("disease_target_drug_v9.db")
 con.row_factory = sqlite3.Row
 rows = con.execute("""
     SELECT c.disease, c.target, c.drug, c.score, p.pmid
@@ -330,29 +312,29 @@ print(len(rows), rows[0]["disease"])
 3. **Near-duplicate filter**: title (weighted ×2) + abstract → unigram + bigram → 65,536-dimensional hashed TF-IDF → L2 normalize → cosine ≥ 0.90.
 4. **Classify** with expanded disease / target / drug lexicons and method keyword families.
 5. **Nominate** sentence-level triples when disease + target + drug co-occur with a computational method.
-6. **Curate** 35 triples manually with primary paper, supporting papers, stage, and caveat.
-7. **Reuse** the v7 classification for the 27,154 old records; only the 4,721 new records are reclassified with the expanded lexicons.
+6. **Curate** 43 triples manually with primary paper, supporting papers, stage, and caveat.
+7. **Reuse** the v8 classification for the 31,875 old records; only the 4,203 new records are reclassified with the v9 lexicons.
 
 ## Limitations
 
 1. **Title/abstract level, not full text.** No tables, figures, supplements, or full-text extraction.
-2. **Europe PMC is not exhaustive.** 21.0% of one broad query; still a sample.
+2. **Europe PMC is not exhaustive.** 23.8% of one broad query; still a sample.
 3. **Candidates are noisy.** The high tier contains obvious target/drug and cell-line mismatches.
 4. **Vector dedupe is lexical, not semantic.** It misses paraphrase, cross-language, and very short abstracts.
-5. **35 curated triples ≠ 35 clinical validations.** Only one A+.
-6. **Lexicon expansion increases false positives.** New disease terms are broad; `flu`, `mds`, `mpn`, `frail` and similar short tokens need review.
+5. **43 curated triples ≠ 43 clinical validations.** Only one A+.
+6. **The 8 new curated entries are mostly preclinical.** None adds a new randomized clinical trial; target engagement is indirect for the pathway-level entries.
 7. **No ClinicalTrials.gov / FDA / EMA cross-check yet.** Stage labels come from paper text.
 
 ## Reproduce
 
 ```bash
-python3 fetch_v8.py
-python3 build_corpus_fast.py
-python3 build_v8_db.py
-python3 seen_index.py --db disease_target_drug_v8.db --out seen_index
+python3 fetch_v9.py
+python3 build_corpus_fast_v9.py
+python3 build_v9_db.py
+python3 seen_index.py --db disease_target_drug_v9.db --out seen_index
 ```
 
-`build_corpus_fast.py` reuses `../v7/corpus_v7.jsonl` and classifies only the new v8 records. `build_v8_db.py` loads the v4–v8 query logs.
+`build_corpus_fast_v9.py` reuses `../v8/corpus_v8.jsonl` and classifies only the new v9 records. `build_v9_db.py` loads the v4–v9 query logs.
 
 ## License and attribution
 
@@ -363,11 +345,11 @@ python3 seen_index.py --db disease_target_drug_v8.db --out seen_index
 ## Citation
 
 ```bibtex
-@dataset{scalingx_dtd_v8_2026,
-  title  = {Disease–Target–Drug Literature Corpus v8},
+@dataset{scalingx_dtd_v9_2026,
+  title  = {Disease–Target–Drug Literature Corpus v9},
   author = {scalingX},
   year   = {2026},
-  note   = {31,899 papers; 35 curated triples; 854 auto candidates},
+  note   = {36,104 papers; 43 curated triples; 978 auto candidates},
   url    = {https://github.com/scalingx666-ai/disease-target-drug-db}
 }
 ```
@@ -379,4 +361,4 @@ python3 seen_index.py --db disease_target_drug_v8.db --out seen_index
 - Not a substitute for reading the primary paper.
 - Not a complete census of the field.
 
-If you need one sentence: **31,899 papers are searchable, 35 triples are curated, 854 candidates are waiting for review, and exactly one story is A+ end-to-end.**
+If you need one sentence: **36,104 papers are searchable, 43 triples are curated, 978 candidates are waiting for review, and exactly one story is A+ end-to-end.**
