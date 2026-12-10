@@ -1,0 +1,68 @@
+{
+  "version": "v14",
+  "snapshot_date": "2026-12-10",
+  "papers": 50476,
+  "triples": 83,
+  "benchmark_anchors": 34,
+  "candidates": 1338,
+  "queries": 78,
+  "methods": 5,
+  "paper_triples": 86,
+  "new_papers": 20,
+  "new_triples": 20,
+  "non_drug_triples": 20,
+  "papers_base_v13": 50456,
+  "grade_counts": {
+    "A": 15,
+    "A+": 1,
+    "A-": 19,
+    "B": 16,
+    "B+": 17,
+    "B-": 12,
+    "C": 3
+  },
+  "intervention_type_counts": {
+    "behavioral_lifestyle": 2,
+    "cell_gene_therapy": 4,
+    "clinical_procedure": 4,
+    "gene_editing": 3,
+    "pharmacologic": 62,
+    "rna_therapeutic": 4,
+    "targeted_degrader": 4
+  },
+  "target_entity_type_counts": {
+    "anatomical_region": 2,
+    "behavioral_construct": 1,
+    "dna": 3,
+    "pathway": 4,
+    "physiological_process": 1,
+    "protein": 62,
+    "rna": 8,
+    "tissue": 2
+  },
+  "computational_role_counts": {
+    "candidate_prioritization": 26,
+    "candidate_prioritization;mechanism_simulation": 1,
+    "none": 34,
+    "outcome_prediction": 2,
+    "target_identification": 14,
+    "target_identification;candidate_design": 1,
+    "target_identification;candidate_design;mechanism_simulation": 1,
+    "target_identification;candidate_prioritization": 3,
+    "treatment_matching": 1
+  },
+  "validation_boundary_counts": {
+    "in_silico_only": 8,
+    "in_vivo": 32,
+    "prospective_clinical": 9,
+    "randomized": 6,
+    "regulatory_approval": 26,
+    "retrospective_clinical": 2
+  },
+  "anchor_type_counts": {
+    "approved_drug_anchor": 8,
+    "label_component": 2,
+    "negative_no_single_target": 5,
+    "textbook_or_label": 19
+  }
+}

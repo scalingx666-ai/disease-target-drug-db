@@ -1,24 +1,24 @@
-# Disease–Target–Drug Literature Corpus v13
+# Disease–Target–Intervention Literature Corpus v14
 
-> **Snapshot: 2026-12-10** · **50,456 unique papers** · **63 curated triples** · **34 benchmark anchors** · **1,338 auto-nominated candidates** · 8 recent PubMed/Europe PMC queries
+> **Snapshot: 2026-12-10** · **50,476 unique papers** · **83 curated triples** (63 drug + 20 non-drug/new-modality) · **34 benchmark anchors** · **1,338 auto-nominated candidates**
 >
-> v13 adds **6,305 recent papers** (2024–2026) and **12 PubMed-verified clinical-translation triples** in rare and genetic disease. The 34 cardinality-aware **benchmark_anchors** are unchanged and remain a separate layer. **Paper count is not triple count; approval is not computational discovery.**
+> v14 keeps the v13 paper pool and adds an **intervention** layer: the third element is no longer restricted to a drug. The 20 new rows cover PROTACs and molecular glues, siRNA/ASO, CRISPR (ex vivo and in vivo), CAR-T, surgery/ablation, and behavioral/lifestyle interventions. `drug` remains as a legacy column for compatibility. **Paper count is not triple count; approval is not computational discovery.**
 
-[![Papers](https://img.shields.io/badge/papers-50%2C456-blue)](#what-is-inside)
-[![Curated](https://img.shields.io/badge/curated%20triples-63-green)](#curated-triples-63-total-51-v10--12-v13)
+[![Papers](https://img.shields.io/badge/papers-50%2C476-blue)](#what-is-inside)
+[![Curated](https://img.shields.io/badge/curated%20triples-83-green)](#curated-triples-83-total-63-v13--20-v14)
 [![Anchors](https://img.shields.io/badge/benchmark%20anchors-34-purple)](#benchmark-anchors-34)
 [![Candidates](https://img.shields.io/badge/auto%20candidates-1%2C338-orange)](#auto-nominated-candidates)
 [![License](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](LICENSE)
 
 ## The one-paragraph result
 
-This repository is a **literature-scale paper pool plus a manually curated evidence layer** for computational disease–target–drug discovery: 63 paper-backed triples, plus 34 benchmark anchors for textbook, label, combination, and target-less claims. It answers a narrow question: *which papers actually connect a specific disease, a specific target, a specific drug, and a computational or data-driven discovery method?*
+This repository is a **literature-scale paper pool plus a manually curated evidence layer** for computational disease–target–intervention discovery: 83 paper-backed triples, plus 34 benchmark anchors for textbook, label, combination, and target-less claims. It answers a narrow question: *which papers actually connect a specific disease, a specific target, a specific intervention, and a computational or data-driven discovery method?*
 
 The honest answer is still:
 
 > **Only one triad reaches A+ end-to-end evidence: IPF → TNIK → rentosertib (ISM001-055), PMID 40461817, DOI 10.1038/s41591-025-03743-2.** Generative AI target discovery → generative chemistry → preclinical validation → randomized phase 2a.
 
-Everything else is earlier-stage, preclinical, Mendelian-randomization, network-pharmacology, or in-silico evidence. The 12 v13 additions are **clinical-translation** triples: they strengthen target validation and benchmark coverage, but they are not new AI-discovered targets. The **1,338 candidates are nominations, not validated triples**. Do not treat abstract co-occurrence as a finding.
+Everything else is earlier-stage, preclinical, Mendelian-randomization, network-pharmacology, in-silico, or clinical-translation evidence. v14 adds 20 **non-drug / new-modality** rows, but none is A+: they demonstrate the breadth of the intervention space, not 20 new AI-discovered targets. The **1,338 candidates are nominations, not validated triples**. Do not treat abstract co-occurrence as a finding.
 
 ## Version history
 
@@ -36,12 +36,65 @@ Everything else is earlier-stage, preclinical, Mendelian-randomization, network-
 | v11 | 44,139 | 51 | 1,212 | first cardinality-aware anchor table: 20 rows, including the 咳特灵 split |
 | v12 | 44,139 | 51 | 1,212 | anchor table expanded to 34 rows: Asmeton split + 8 common monotherapies + 2 negatives |
 | **v13** | **50,456** | **63** | **1,338** | **6,305 recent papers + 12 PubMed-verified clinical-translation triples in rare/genetic disease** |
+| **v14** | **50,476** | **83** | **1,338** | **20 non-drug/new-modality rows + intervention schema (`intervention`, `computational_role`, `validation_boundary`); `drug` kept as legacy** |
 
-> **Anchors are separate from the 63 paper-backed triples.** v13 keeps 8 approved-drug anchors, 19 textbook/label rows, 2 component-level combinations, and 5 negative rows. They are counted separately from `triples` and candidates.
+> **Anchors are separate from the 83 paper-backed triples.** v14 keeps 8 approved-drug anchors, 19 textbook/label rows, 2 component-level combinations, and 5 negative rows. They are counted separately from `triples` and candidates. The anchor table also gains the v14 intervention columns, but no new anchor is added.
+
+## v14 expansion: disease–target–intervention (2026-12-10)
+
+`curated_v14.py` · `build_v14_db.py` · `data/triples_v14.csv` · `data/benchmark_anchors_v14.csv`
+
+v14 does not rebuild the corpus. It copies the v13 SQLite database and adds an intervention layer to the existing tables:
+
+- `intervention` is the canonical third element. `drug` remains as a **legacy compatibility column**, populated for v13 rows and `NULL` for non-drug v14 rows.
+- `intervention_type`: `pharmacologic`, `targeted_degrader`, `rna_therapeutic`, `gene_editing`, `cell_gene_therapy`, `clinical_procedure`, `behavioral_lifestyle`, `herbal`.
+- `intervention_modality`: `small_molecule`, `antibody`, `PROTAC`, `molecular_glue`, `siRNA`, `ASO`, `ex_vivo_CRISPR`, `in_vivo_CRISPR`, `CAR_T`, `resection`, `microwave_ablation`, `MRgFUS`, `cryoballoon_ablation`, `personalized_diet_program`, `digital_CBT_I`, and others.
+- `target_entity_type` is a coarse ontology (`protein`, `rna`, `dna`, `pathway`, `cell_state`, `tissue`, `organ`, `anatomical_region`, `physiological_process`, `behavioral_construct`, `none`); `target_type` keeps the finer v13 value.
+- `computational_role` and `validation_boundary` are deliberately separate. A row can have a computational role with only in-silico validation, or a clinical validation with no computational contribution.
+- `components_json` records what a binary pair would hide: PROTAC E3 ligase, siRNA delivery, CRISPR cargo/delivery, CAR costimulatory domain, or procedure target.
+
+**Counts after v14:** papers 50,476 · triples 83 · benchmark anchors 34 · candidates 1,338 · queries 78 · methods 5 · paper_triples 86. The 20 new rows have `curation_status='curated_v14'`; the 63 v13 rows are backfilled with best-effort legacy mapping and keep their original `grade` and evidence text.
+
+| # | Disease | Target (entity) | Intervention (type / modality) | Grade | Validation boundary | PMID |
+|---|---|---|---|---|---|---|
+| 64 | mCRPC | AR (protein) | bavdegalutamide / ARV-110 (targeted_degrader / PROTAC) | B+ | prospective_clinical | [42854175](https://pubmed.ncbi.nlm.nih.gov/42854175/) |
+| 65 | ER+/HER2− advanced breast cancer | ESR1 (protein) | vepdegestrant / ARV-471 (targeted_degrader / PROTAC) | A- | randomized | [40454645](https://pubmed.ncbi.nlm.nih.gov/40454645/) |
+| 66 | Relapsed/refractory multiple myeloma | IKZF1/IKZF3 (protein) | mezigdomide / CC-92480 (targeted_degrader / molecular_glue) | B+ | prospective_clinical | [37646702](https://pubmed.ncbi.nlm.nih.gov/37646702/) |
+| 67 | HS and atopic dermatitis | IRAK4 (protein) | KT-474 / SAR444656 (targeted_degrader / PROTAC) | B | prospective_clinical | [37957373](https://pubmed.ncbi.nlm.nih.gov/37957373/) |
+| 68 | Hypercholesterolemia | PCSK9 mRNA (rna) | inclisiran (rna_therapeutic / siRNA) | A | regulatory_approval | [32187462](https://pubmed.ncbi.nlm.nih.gov/32187462/) |
+| 69 | Acute intermittent porphyria | ALAS1 mRNA (rna) | givosiran (rna_therapeutic / siRNA) | A | regulatory_approval | [32521132](https://pubmed.ncbi.nlm.nih.gov/32521132/) |
+| 70 | SOD1-ALS | SOD1 mRNA (rna) | tofersen (rna_therapeutic / ASO) | B+ | prospective_clinical | [36129998](https://pubmed.ncbi.nlm.nih.gov/36129998/) |
+| 71 | Mild Alzheimer's disease | MAPT mRNA (rna) | BIIB080 (rna_therapeutic / ASO) | B | prospective_clinical | [37902726](https://pubmed.ncbi.nlm.nih.gov/37902726/) |
+| 72 | Severe sickle cell disease | BCL11A erythroid enhancer (dna) | exa-cel (gene_editing / ex vivo CRISPR) | A- | regulatory_approval | [38661449](https://pubmed.ncbi.nlm.nih.gov/38661449/) |
+| 73 | ATTR cardiomyopathy | TTR gene (dna) | nex-z / NTLA-2002 (gene_editing / in vivo CRISPR) | B+ | prospective_clinical | [39555828](https://pubmed.ncbi.nlm.nih.gov/39555828/) |
+| 74 | CEP290-associated LCA10 | CEP290 IVS26 (dna) | EDIT-101 (gene_editing / in vivo CRISPR) | B | prospective_clinical | [38709228](https://pubmed.ncbi.nlm.nih.gov/38709228/) |
+| 75 | Relapsed/refractory B-ALL | CD19 (protein) | tisagenlecleucel (cell_gene_therapy / CAR-T) | A | regulatory_approval | [29385370](https://pubmed.ncbi.nlm.nih.gov/29385370/) |
+| 76 | Refractory large B-cell lymphoma | CD19 (protein) | axicabtagene ciloleucel (cell_gene_therapy / CAR-T) | A | regulatory_approval | [30518502](https://pubmed.ncbi.nlm.nih.gov/30518502/) |
+| 77 | Relapsed/refractory multiple myeloma | BCMA (protein) | idecabtagene vicleucel (cell_gene_therapy / CAR-T) | A | regulatory_approval | [33626253](https://pubmed.ncbi.nlm.nih.gov/33626253/) |
+| 78 | Drug-resistant temporal lobe epilepsy | Epileptogenic zone / MTS (tissue) | anterior temporal lobectomy (clinical_procedure / resection) | A- | randomized | [31237346](https://pubmed.ncbi.nlm.nih.gov/31237346/) |
+| 79 | Hepatocellular carcinoma | Tumor tissue (tissue) | microwave ablation (clinical_procedure / thermal ablation) | B | retrospective_clinical | [38102029](https://pubmed.ncbi.nlm.nih.gov/38102029/) |
+| 80 | Medication-refractory essential tremor | VIM thalamus (anatomical_region) | MRI-guided focused ultrasound thalamotomy (clinical_procedure / MRgFUS) | A | randomized | [27557301](https://pubmed.ncbi.nlm.nih.gov/27557301/) |
+| 81 | Drug-refractory paroxysmal AF | Pulmonary vein ostia (anatomical_region) | cryoballoon catheter ablation (clinical_procedure / cryoablation) | A | randomized | [27042964](https://pubmed.ncbi.nlm.nih.gov/27042964/) |
+| 82 | Cardiometabolic risk / T2D | Postprandial glucose and triglyceride response (physiological_process) | personalized nutrition program (behavioral_lifestyle / personalized diet) | B+ | randomized | [38714898](https://pubmed.ncbi.nlm.nih.gov/38714898/) |
+| 83 | Chronic insomnia | Sleep behavior / insomnia severity (behavioral_construct) | CBT-I (behavioral_lifestyle / digital CBT-I) | B | retrospective_clinical | [38300822](https://pubmed.ncbi.nlm.nih.gov/38300822/) |
+
+The non-drug rows are not uniformly “positive.” The caveats matter:
+
+- **Vepdegestrant** PFS benefit was significant in the ESR1-mutant subgroup, not the full randomized population (overall P=0.07). It is A-, not A.
+- **Tofersen** did not meet the phase 3 primary clinical endpoint; approval and later evidence rely heavily on SOD1/NfL biomarkers. It is B+, not A.
+- **Exa-cel** is a single-arm phase 3 study, not a randomized controlled trial.
+- **Nex-z, EDIT-101, KT-474, and BIIB080** are early-phase, small-sample studies; BIIB080 reports biomarker effects, not clinical efficacy.
+- **The three CAR-T rows** are single-arm registrational studies, not randomized trials.
+- **Epilepsy surgery** is a Cochrane review whose included RCTs are of moderate to very low quality; “randomized” here is a boundary label, not a quality claim.
+- **HCC microwave ablation** is a single-centre retrospective series of 791 procedures.
+- **Personalized diet** improved triglycerides and some secondary outcomes, but not LDL-C, at 18 weeks.
+- **CBT-I ML** is a response-prediction model (test AUC 0.60), not a therapeutic-efficacy trial and not externally replicated.
+
+For the 20 new rows, `computational_role` is mostly `none` because the cited papers are clinical trials or procedure studies, not computational design papers. The three exceptions are deliberate and narrow: epilepsy surgery (`outcome_prediction`, multivariable prognostic models), personalized diet (`treatment_matching`), and CBT-I (`outcome_prediction`). This is the point of separating `computational_role` from `validation_boundary`: a clinically validated intervention can have no computational discovery claim, and a computational model can have only retrospective validation.
 
 ## Benchmark anchors (34)
 
-`benchmark_anchors` is a separate table in `disease_target_drug_v13.db`. It does not pretend that every claim is a single-target chain.
+`benchmark_anchors` is a separate table in `disease_target_drug_v14.db`. It does not pretend that every claim is a single-target chain. v14 adds the intervention columns to this table but keeps the same 34 anchors.
 
 | Anchor type | Count | Examples |
 |---|---:|---|
@@ -52,13 +105,13 @@ Everything else is earlier-stage, preclinical, Mendelian-randomization, network-
 
 The 复方甲氧那明 (Asmeton) case is one combination row plus four component rows: `cough-multi-asmeton` (component-level, `partial`), `cough-adrb2-methoxyphenamine`, `cough-adorapde-aminophylline`, `cough-hrh1-chlorphenamine-asmeton`, and the negative `cough-none-noscapine`.
 
-The 咳特灵 case is deliberately split into two rows: `allergic-cough-hrh1-chlorphenamine` (chemical component; H1 is the primary target, with antimuscarinic M-receptor blockade and CNS sedation recorded as secondary effects; `benchmark_ready=partial`) and `cough-none-ficus-microcarpa-extract` (herbal component with vitexin/orientin flavonoids but no established single target; `benchmark_ready=no`). The full table is `data/benchmark_anchors_v13.csv`.
+The 咳特灵 case is deliberately split into two rows: `allergic-cough-hrh1-chlorphenamine` (chemical component; H1 is the primary target, with antimuscarinic M-receptor blockade and CNS sedation recorded as secondary effects; `benchmark_ready=partial`) and `cough-none-ficus-microcarpa-extract` (herbal component with vitexin/orientin flavonoids but no established single target; `benchmark_ready=no`). The full table is `data/benchmark_anchors_v14.csv`.
 
 ## v10 additions: eight approved-drug positives (2026-12-10)
 
 `scripts/curated_v10_approved.py` · `data/triples_v10_additions.csv`
 
-> **These eight anchors are loaded into the `benchmark_anchors` table in `disease_target_drug_v13.db`; they are not part of the 63 paper-backed `triples`.** They use the evaluation suite's `dt`/`td` link levels.
+> **These eight anchors are loaded into the `benchmark_anchors` table in `disease_target_drug_v14.db`; they are not part of the 83 paper-backed `triples`.** They use the evaluation suite's `dt`/`td` link levels.
 
 The corpus is dominated by preclinical and in-silico nominations, and the
 evaluation suite built on it had too few tasks where a strong answer exists. This
@@ -101,26 +154,29 @@ Three honest limits:
 
 ```text
 data/
-  disease_target_drug_v13.db.gz  # SQLite, 156 MiB raw, gzipped for GitHub
-  papers_v13.csv.gz              # 50,456 rows; raw CSV on Hugging Face
-  triples_v13.csv                # 63 paper-backed triples
-  benchmark_anchors_v13.csv      # 34 anchors with source/cardinality
-  candidates_v13.csv             # 1,338 auto candidates
-  queries_v13.csv                # 78 unique query rows
-  methods_v13.csv                # 5 method papers
+  disease_target_drug_v14.db.gz  # SQLite, 156 MiB raw, gzipped for GitHub
+  papers_v14.csv.gz              # 50,476 rows; raw CSV on Hugging Face
+  triples_v14.csv                # 83 paper-backed triples (63 drug + 20 intervention)
+  benchmark_anchors_v14.csv      # 34 anchors with intervention columns
+  candidates_v14.csv             # 1,338 auto candidates
+  candidate_triples_v14.csv      # 1,338 auto nominations with evidence sentence
+  queries_v14.csv                # 78 unique query rows
+  methods_v14.csv                # 5 method papers
   triples_v10_additions.csv      # 8 approved-drug anchors (source CSV)
   triples_v11_additions.csv      # 12 textbook/label/negative rows (source CSV)
   triples_v12_additions.csv      # 14 v12 mass-market anchors (source CSV)
   triples_v13_additions.csv      # 12 v13 clinical-translation triples (source CSV)
-  corpus_stats_v13.json
+  corpus_stats_v14.json
 corpus/
-  corpus_v13.jsonl.gz            # 50,411 classified records (gzipped for GitHub)
+  corpus_v13.jsonl.gz            # 50,411 classified records (v13 base corpus)
+  corpus_v14_additions.jsonl     # 20 v14 curated papers, JSONL
   candidates_v13.jsonl           # candidate records with evidence sentence
 index/
   seen_index/                    # 44,139 x 65,536 hashed TF-IDF matrix (72 MiB)
 raw/
   epmc_v13.jsonl                 # 6,305 new Europe PMC records (2024-2026)
   curated_v13_papers.jsonl       # 12 PubMed-verified primary papers
+  curated_v14_papers.jsonl       # 20 Europe PMC records for v14
   queries_v13.json               # v13 query log and filter counts
 scripts/
   fetch_v13.py                   # 8 recent rare-disease / precision-medicine queries
@@ -128,29 +184,33 @@ scripts/
   build_corpus_fast_v13.py       # classify only the 6,303 new records
   build_v13_db.py                # v13 DB builder
   curated_v13.py                 # 12 v13 clinical-translation triples
+  build_v14_db.py                # v14 additive migration + 20 new rows
+  curated_v14.py                 # 20 v14 intervention entries
   build_v12_db.py                # v12 anchor table
   lexicons_v10.py                # base lexicons
   seen_index.py
 ```
 
-> GitHub carries `data/disease_target_drug_v13.db.gz` because the raw DB is **156 MiB**, above GitHub's 100 MiB file limit. It also carries `data/papers_v13.csv.gz`; the raw 106 MiB `papers_v13.csv` is on Hugging Face. The uncompressed DB is on Hugging Face and the v13 release asset. `gunzip -c data/disease_target_drug_v13.db.gz > disease_target_drug_v13.db` restores it.
+> GitHub carries `data/disease_target_drug_v14.db.gz` because the raw DB is **156 MiB**, above GitHub's 100 MiB file limit. It also carries `data/papers_v14.csv.gz`; the raw 106 MiB `papers_v14.csv` is on Hugging Face. The uncompressed DB is on Hugging Face and the v14 release asset. `gunzip -c data/disease_target_drug_v14.db.gz > disease_target_drug_v14.db` restores it.
+>
+> The v14 paper pool is the v13 pool plus 20 curated papers. `corpus_v13.jsonl.gz` remains the classified base corpus; `corpus_v14_additions.jsonl` contains the 20 new records. Concatenate them if you need a single v14 JSONL. A full v14 seen-index rebuild was not performed.
 
 ## Corpus composition
 
 | Dimension | Count |
 |---|---:|
-| Unique papers | **50,456** |
-| Europe PMC | 48,865 |
+| Unique papers | **50,476** |
+| Europe PMC | 48,885 |
 | arXiv | 1,548 |
 | v2 / v10 / v13 curated-only | 43 |
-| Journal articles | 26,613 |
+| Journal articles | 26,633 |
 | Reviews | 19,446 |
 | Preprints | 4,397 |
-| T1 | 7,679 |
-| T2 | 38,380 |
+| T1 | 7,696 |
+| T2 | 38,383 |
 | Preprint tier | 4,397 |
 
-The `E_broad` Europe PMC query returns **151,709** records. v13 covers about **33.3%** of that broad query. This is a progress indicator, not a claim of completeness.
+The `E_broad` Europe PMC query returns **151,709** records. v14 covers about **33.3%** of that broad query. This is a progress indicator, not a claim of completeness.
 
 ## v13 expansion: recent PubMed clinical-translation slice (2026-12-10)
 
@@ -219,7 +279,7 @@ The v10 batch checked **22,849** records, reduced to **17,533** exact-unique rec
 
 The expanded lexicon adds **57 diseases, 8 targets, and 10 drugs**, including ITGB2, IRF1, SCD, PHD1/PHD2, MNK1, eIF4E, lifitegrast, TYA-018, tubastatin A, dimaprit, belinostat, B1, ISM012-042, pitavastatin, and prochlorperazine.
 
-## Curated triples (63 total: 51 v10 + 12 v13)
+## Curated triples (83 total: 63 v13 + 20 v14)
 
 Grades are evidence grades, not drug efficacy grades.
 
@@ -227,6 +287,8 @@ Grades are evidence grades, not drug efficacy grades.
 - **A / A-**: strong causal or clinical support, with at least one link still inferred.
 - **B+ / B / B-**: preclinical, MR, network, or early clinical evidence.
 - **C**: in-silico only.
+
+The 63-row table below is the v13 layer. The 20 v14 intervention rows are listed in the v14 section above and are included in `data/triples_v14.csv` (83 rows). The v13 rows keep their original `grade`; their new `intervention`/`computational_role`/`validation_boundary` values are a best-effort compatibility backfill, not a re-curation.
 
 | # | Disease | Target | Drug | Grade | Stage | Version | Paper |
 |---|---|---|---|---|---|---|---|
@@ -282,7 +344,7 @@ Grades are evidence grades, not drug efficacy grades.
 | 50 | Gout | AKT1 | T-614 (iguratimod) | **C** | In silico |  | Zeng H et al. *ACS omega* 2026; [PMID 42396032](https://pubmed.ncbi.nlm.nih.gov/42396032/) |
 | 51 | Major depressive disorder (COVID-19-related) | TFCP2 (hub gene) | trichostatin A | **C** | In silico |  | Shaojun Chen et al. *Frontiers in Pharmacology* 2025; [PMID 40918512](https://pubmed.ncbi.nlm.nih.gov/40918512/) |
 
-The full machine-readable table, including caveats and supporting paper IDs, is `data/triples_v13.csv`. The eight v10 entries are marked `v10` in the Version column.
+The full machine-readable table, including caveats, intervention fields, and supporting paper IDs, is `data/triples_v14.csv` (83 rows). The eight v10 entries are marked `v10` in the Version column.
 
 ### v13 clinical-translation additions (12)
 
@@ -313,7 +375,7 @@ The v13 rows deliberately separate **target** from **drug mechanism**. Patisiran
 
 Nomination rule: one sentence containing disease + target + drug = 6 points; T1 +2; journal +1; ≥2 method families +1; document-level fallback = 3 points. `high ≥ 8`, `medium ≥ 5`, `low < 5`.
 
-**1,338 candidates: 207 high, 741 medium, 390 low.** v13 adds **126 candidates** on top of v12. The table below remains the 25 highest-scoring **v10-only** high candidates as a calibration example; the complete v13 list is `data/candidates_v13.csv`.
+**1,338 candidates: 207 high, 741 medium, 390 low.** v13 adds **126 candidates** on top of v12. The table below remains the 25 highest-scoring **v10-only** high candidates as a calibration example; the complete list is `data/candidates_v14.csv`.
 
 | # | Disease | Target | Drug | Score | Paper |
 |---|---|---|---|---|---|
@@ -360,34 +422,43 @@ The high tier is a **review queue**, not an answer key.
 
 | Table | Rows | Purpose |
 |---|---:|---|
-| `papers` | 50,456 | title, abstract, journal, year, PMID, DOI, arXiv ID, source, tier, type, lexicon hits |
-| `triples` | 63 | paper-backed disease–target–drug evidence |
+| `papers` | 50,476 | title, abstract, journal, year, PMID, DOI, arXiv ID, source, tier, type, lexicon hits |
+| `triples` | 83 | paper-backed disease–target–intervention evidence; `drug` retained as legacy |
 | `benchmark_anchors` | 34 | approved-drug, textbook/label, component-level combination, and negative anchors |
 | `candidate_triples` | 1,338 | auto nominations with evidence sentence |
-| `paper_triples` | 66 | curated triple ↔ paper links |
+| `paper_triples` | 86 | curated triple ↔ paper links |
 | `queries` | 78 | unique search queries, hit count, fetch log |
 | `methods` | 5 | method papers |
+
+The v14 `triples` table adds: `intervention`, `intervention_type`, `intervention_modality`, `intervention_tags`, `intervention_status`, `target_entity_type`, `target_cardinality`, `computational_role`, `validation_boundary`, `components_json`. `benchmark_anchors` adds the same intervention fields except `target_cardinality` and `components_json`, which it already had.
+
+`target_type` remains the fine-grained v13 label (e.g. `Serine/threonine kinase`, `Cytokine receptor`). `target_entity_type` is the coarse ontology to use for grouping. `validation_boundary` is a ladder from `in_silico_only` to `regulatory_approval`; it describes how far the evidence goes, not how strong the effect is. `triples.target_cardinality` uses `0/1/2/multi`; `benchmark_anchors.target_cardinality` keeps the v11 vocabulary (`single`, `primary_plus_minor`, `multiple`, `contested`, `none`).
 
 ### Quick start
 
 ```bash
-gunzip -c data/disease_target_drug_v13.db.gz > /tmp/disease_target_drug_v13.db
-sqlite3 /tmp/disease_target_drug_v13.db
+gunzip -c data/disease_target_drug_v14.db.gz > /tmp/disease_target_drug_v14.db
+sqlite3 /tmp/disease_target_drug_v14.db
 ```
 
 ```sql
 -- 咳特灵 split: chemical component vs herbal component
-SELECT anchor_id, disease, target, drug, anchor_type, target_cardinality, benchmark_ready
+SELECT anchor_id, disease, target, drug, intervention, anchor_type, target_cardinality, benchmark_ready
 FROM benchmark_anchors
 WHERE anchor_id LIKE '%chlorphenamine%' OR anchor_id LIKE '%ficus%';
 
--- New v10 disease areas
-SELECT c.disease, c.target, c.drug, c.score, p.pmid, p.doi
-FROM candidate_triples c
-JOIN papers p ON p.paper_id = c.paper_id
-WHERE c.disease IN ('Dilated cardiomyopathy','Cholangiocarcinoma','Osteosarcoma',
-                    'Irritable bowel syndrome','Neuroblastoma','Endometriosis')
-ORDER BY c.score DESC;
+-- Non-drug interventions added in v14
+SELECT triple_id, disease, target, intervention, intervention_type, intervention_modality,
+       grade, computational_role, validation_boundary
+FROM triples
+WHERE curation_status = 'curated_v14'
+ORDER BY intervention_type, triple_id;
+
+-- Computational claims and how far they were validated
+SELECT computational_role, validation_boundary, COUNT(*) AS n
+FROM triples
+GROUP BY computational_role, validation_boundary
+ORDER BY n DESC;
 
 -- All high-confidence candidates
 SELECT c.disease, c.target, c.drug, c.score, p.pmid, p.doi
@@ -397,7 +468,7 @@ WHERE c.confidence = 'high'
 ORDER BY c.score DESC, c.disease;
 
 -- Curated A+ / A / A- evidence
-SELECT disease, target, drug, grade, clinical_stage, caveat
+SELECT disease, target, intervention, grade, clinical_stage, caveat
 FROM triples
 WHERE grade IN ('A+','A','A-')
 ORDER BY grade;
@@ -407,14 +478,13 @@ Python:
 
 ```python
 import sqlite3
-con = sqlite3.connect("disease_target_drug_v13.db")
+con = sqlite3.connect("disease_target_drug_v14.db")
 con.row_factory = sqlite3.Row
 rows = con.execute("""
-    SELECT c.disease, c.target, c.drug, c.score, p.pmid
-    FROM candidate_triples c
-    JOIN papers p ON p.paper_id = c.paper_id
-    WHERE c.confidence = 'high'
-    ORDER BY c.score DESC
+    SELECT disease, target, intervention, intervention_type, grade, validation_boundary
+    FROM triples
+    WHERE intervention_type != 'pharmacologic'
+    ORDER BY grade, disease
 """).fetchall()
 print(len(rows), rows[0]["disease"])
 ```
@@ -423,7 +493,7 @@ print(len(rows), rows[0]["disease"])
 
 `scripts/curated_v11.py` · `data/triples_v11_additions.csv`
 
-> **These twelve rows are loaded into `benchmark_anchors` in `disease_target_drug_v13.db`; they are not part of the 63 paper-backed `triples`.**
+> **These twelve rows are loaded into `benchmark_anchors` in `disease_target_drug_v14.db`; they are not part of the 83 paper-backed `triples`.**
 
 The v9/v10 schema assumes one drug, one target, one disease. That assumption
 breaks on two very common kinds of drug: fixed-dose combinations and
@@ -488,7 +558,7 @@ Two limits:
 
 `scripts/curated_v12.py` · `data/triples_v12_additions.csv`
 
-> **14 new anchors, all separate from the 51 v10 paper-backed `triples`.** v12 adds one more fixed-dose combination (复方甲氧那明 / Asmeton), eight common monotherapies, and two target-less negatives.
+> **14 new anchors, all separate from the paper-backed `triples` table.** v12 adds one more fixed-dose combination (复方甲氧那明 / Asmeton), eight common monotherapies, and two target-less negatives.
 
 | Anchor | Target | Cardinality | Ready |
 |---|---|---|---|
@@ -516,7 +586,7 @@ Asmeton is the second component-level case after 咳特灵. The combination row 
 3. **Near-duplicate filter**: title (weighted ×2) + abstract → unigram + bigram → 65,536-dimensional hashed TF-IDF → L2 normalize → cosine ≥ 0.90.
 4. **Classify** with expanded disease / target / drug lexicons and method keyword families.
 5. **Nominate** sentence-level triples when disease + target + drug co-occur with a computational method.
-6. **Curate** 63 paper-backed triples, plus 34 anchors that keep approval, textbook, label, combination, and negative evidence separate from paper-backed triples.
+6. **Curate** 83 paper-backed triples (63 drug + 20 intervention), plus 34 anchors that keep approval, textbook, label, combination, and negative evidence separate from paper-backed triples.
 7. **Reuse** the v10 classification for the 44,108 old records; only the 6,303 new v13 records are reclassified with the v13 lexicons.
 
 ## Limitations
@@ -525,9 +595,12 @@ Asmeton is the second component-level case after 咳特灵. The combination row 
 2. **Europe PMC is not exhaustive.** 29.1% of one broad query; still a sample.
 3. **Candidates are noisy.** The high tier contains obvious target/drug and cell-line mismatches.
 4. **Vector dedupe is lexical, not semantic.** It misses paraphrase, cross-language, and very short abstracts.
-5. **63 paper-backed triples ≠ 63 clinical validations.** Only one A+; the 34 anchors are deliberately separate and not counted as new discovery evidence.
+5. **83 paper-backed triples ≠ 83 clinical validations.** Only one A+; the 34 anchors are deliberately separate and not counted as new discovery evidence.
 6. **The 12 v13 entries are clinical-translation, not computational discovery.** They improve benchmark coverage for approved targets, but they do not add a new AI-discovered target. Several are genotype-specific or based on surrogate endpoints.
-7. **No ClinicalTrials.gov / FDA / EMA cross-check yet.** Stage labels come from paper text.
+7. **The 20 v14 entries are a seed, not a census.** They cover the main intervention classes but not every modality, and procedure/behavioral targets are deliberately coarse (`tissue`, `anatomical_region`, `physiological_process`, `behavioral_construct`).
+8. **The v13 backfill is heuristic.** For the 63 legacy rows, `computational_role` and `validation_boundary` are derived from `discovery_mode` and `clinical_stage`; they were not re-read from each paper. The original `grade`, `method_summary`, and `caveat` remain the authoritative evidence.
+9. **`guideline` is an intervention-status label, not a paper type.** For procedures it means the intervention is guideline-endorsed; the cited paper may be a retrospective series (HCC MWA) or a Cochrane review (epilepsy surgery).
+10. **No ClinicalTrials.gov / FDA / EMA / HTA cross-check yet.** Stage labels come from paper text; reimbursement and real-world adoption are out of scope.
 
 ## Reproduce
 
@@ -536,10 +609,11 @@ python3 fetch_v13.py
 python3 fetch_curated_v13.py
 python3 build_corpus_fast_v13.py
 python3 build_v13_db.py
+python3 build_v14_db.py
 python3 seen_index.py --db disease_target_drug_v13.db --out seen_index
 ```
 
-`build_corpus_fast_v13.py` reuses `corpus_v10.jsonl` and classifies only the 6,303 new v13 records; `fetch_curated_v13.py` pulls the 12 PubMed-verified primary papers into `raw/curated_v13_papers.jsonl`; `build_v13_db.py` appends the new papers, candidates, and triples. The full corpus is provided as `corpus/corpus_v13.jsonl.gz`.
+`build_corpus_fast_v13.py` reuses `corpus_v10.jsonl` and classifies only the 6,303 new v13 records; `fetch_curated_v13.py` pulls the 12 PubMed-verified primary papers into `raw/curated_v13_papers.jsonl`; `build_v13_db.py` appends the new papers, candidates, and triples. `build_v14_db.py` copies the v13 DB, applies the additive intervention schema, inserts the 20 v14 papers/triples, and exports the v14 CSVs. The v13 base corpus is `corpus/corpus_v13.jsonl.gz`; v14 additions are `corpus/corpus_v14_additions.jsonl`. The v14 seen-index was not rebuilt.
 
 ## License and attribution
 
@@ -550,11 +624,11 @@ python3 seen_index.py --db disease_target_drug_v13.db --out seen_index
 ## Citation
 
 ```bibtex
-@dataset{scalingx_dtd_v13_2026,
-  title  = {Disease–Target–Drug Literature Corpus v13},
+@dataset{scalingx_dtd_v14_2026,
+  title  = {Disease–Target–Intervention Literature Corpus v14},
   author = {scalingX},
   year   = {2026},
-  note   = {50,456 papers; 63 paper-backed triples; 34 benchmark anchors; 1,338 auto candidates},
+  note   = {50,476 papers; 83 paper-backed triples (63 drug + 20 intervention); 34 benchmark anchors; 1,338 auto candidates},
   url    = {https://github.com/scalingx666-ai/disease-target-drug-db}
 }
 ```
@@ -566,4 +640,4 @@ python3 seen_index.py --db disease_target_drug_v13.db --out seen_index
 - Not a substitute for reading the primary paper.
 - Not a complete census of the field.
 
-If you need one sentence: **50,456 papers are searchable, 63 paper-backed triples plus 34 cardinality-aware anchors are curated, 1,338 candidates are waiting for review, and exactly one story is A+ end-to-end.**
+If you need one sentence: **50,476 papers are searchable, 83 paper-backed triples (63 drug + 20 intervention) plus 34 cardinality-aware anchors are curated, 1,338 candidates are waiting for review, and exactly one story is A+ end-to-end.**
