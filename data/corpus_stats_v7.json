@@ -1,0 +1,269 @@
+{
+  "papers": 27154,
+  "candidates": 688,
+  "by_confidence": {
+    "medium": 393,
+    "low": 189,
+    "high": 106
+  },
+  "by_tier": {
+    "T2": 19318,
+    "T1": 3706,
+    "preprint": 4130
+  },
+  "by_type": {
+    "journal": 12848,
+    "review": 10176,
+    "preprint": 4130
+  },
+  "by_source": {
+    "europepmc": 25668,
+    "arxiv": 1486
+  },
+  "top_diseases": [
+    [
+      "Leukemia",
+      74
+    ],
+    [
+      "Breast cancer",
+      42
+    ],
+    [
+      "Alzheimer's disease",
+      37
+    ],
+    [
+      "Psoriasis",
+      36
+    ],
+    [
+      "Inflammatory bowel disease",
+      34
+    ],
+    [
+      "Non-small cell lung cancer",
+      31
+    ],
+    [
+      "Rheumatoid arthritis",
+      30
+    ],
+    [
+      "Type 2 diabetes",
+      28
+    ],
+    [
+      "Osteoarthritis",
+      23
+    ],
+    [
+      "Hepatocellular carcinoma",
+      21
+    ],
+    [
+      "Sepsis",
+      18
+    ],
+    [
+      "Asthma",
+      15
+    ],
+    [
+      "Idiopathic pulmonary fibrosis",
+      15
+    ],
+    [
+      "Osteoporosis",
+      15
+    ],
+    [
+      "Chronic kidney disease",
+      15
+    ],
+    [
+      "Major depressive disorder",
+      14
+    ],
+    [
+      "Colorectal cancer",
+      13
+    ],
+    [
+      "Parkinson's disease",
+      12
+    ],
+    [
+      "Coronary artery disease",
+      10
+    ],
+    [
+      "Amyotrophic lateral sclerosis",
+      10
+    ]
+  ],
+  "top_targets": [
+    [
+      "TNF",
+      94
+    ],
+    [
+      "PI3K",
+      24
+    ],
+    [
+      "TP53",
+      21
+    ],
+    [
+      "mTOR",
+      20
+    ],
+    [
+      "IL6",
+      18
+    ],
+    [
+      "EGFR",
+      14
+    ],
+    [
+      "APOE",
+      13
+    ],
+    [
+      "ACHE",
+      11
+    ],
+    [
+      "SLC5A2",
+      11
+    ],
+    [
+      "STAT3",
+      10
+    ],
+    [
+      "BCL2",
+      10
+    ],
+    [
+      "PCSK9",
+      10
+    ],
+    [
+      "ESR1",
+      10
+    ],
+    [
+      "TYK2",
+      9
+    ],
+    [
+      "MYC",
+      9
+    ],
+    [
+      "HMGCR",
+      9
+    ],
+    [
+      "JAK1",
+      9
+    ],
+    [
+      "IL33",
+      8
+    ],
+    [
+      "IL17A",
+      8
+    ],
+    [
+      "JAK",
+      7
+    ]
+  ],
+  "top_drugs": [
+    [
+      "IL-17",
+      78
+    ],
+    [
+      "insulin",
+      44
+    ],
+    [
+      "metformin",
+      28
+    ],
+    [
+      "statins",
+      18
+    ],
+    [
+      "sirolimus",
+      17
+    ],
+    [
+      "EP300",
+      14
+    ],
+    [
+      "IL-18",
+      13
+    ],
+    [
+      "IL-13",
+      10
+    ],
+    [
+      "methotrexate",
+      10
+    ],
+    [
+      "olaparib",
+      9
+    ],
+    [
+      "gefitinib",
+      9
+    ],
+    [
+      "MB-231",
+      9
+    ],
+    [
+      "dexamethasone",
+      8
+    ],
+    [
+      "IL-33",
+      8
+    ],
+    [
+      "baricitinib",
+      7
+    ],
+    [
+      "celecoxib",
+      6
+    ],
+    [
+      "valproate",
+      6
+    ],
+    [
+      "ruxolitinib",
+      6
+    ],
+    [
+      "dupilumab",
+      6
+    ],
+    [
+      "IL-23",
+      6
+    ]
+  ]
+}
