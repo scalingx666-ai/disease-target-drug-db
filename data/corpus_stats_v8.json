@@ -1,49 +1,51 @@
 {
-  "papers": 27154,
-  "candidates": 688,
+  "papers": 31875,
+  "candidates": 854,
+  "new_papers": 4721,
+  "new_candidates": 166,
   "by_confidence": {
-    "medium": 393,
-    "low": 189,
-    "high": 106
+    "high": 127,
+    "medium": 495,
+    "low": 232
   },
   "by_tier": {
-    "T2": 19318,
-    "T1": 3706,
-    "preprint": 4130
+    "T2": 23120,
+    "T1": 4572,
+    "preprint": 4183
   },
   "by_type": {
-    "journal": 12848,
-    "review": 10176,
-    "preprint": 4130
+    "journal": 15450,
+    "review": 12242,
+    "preprint": 4183
   },
   "by_source": {
-    "europepmc": 25668,
-    "arxiv": 1486
+    "europepmc": 30387,
+    "arxiv": 1488
   },
   "top_diseases": [
     [
       "Leukemia",
-      74
+      103
     ],
     [
       "Breast cancer",
-      42
+      50
     ],
     [
       "Alzheimer's disease",
-      37
+      40
+    ],
+    [
+      "Non-small cell lung cancer",
+      38
     ],
     [
       "Psoriasis",
-      36
+      37
     ],
     [
       "Inflammatory bowel disease",
       34
-    ],
-    [
-      "Non-small cell lung cancer",
-      31
     ],
     [
       "Rheumatoid arthritis",
@@ -55,18 +57,26 @@
     ],
     [
       "Osteoarthritis",
-      23
+      24
     ],
     [
       "Hepatocellular carcinoma",
-      21
+      23
     ],
     [
       "Sepsis",
-      18
+      19
     ],
     [
       "Asthma",
+      16
+    ],
+    [
+      "Major depressive disorder",
+      16
+    ],
+    [
+      "Colorectal cancer",
       15
     ],
     [
@@ -74,151 +84,159 @@
       15
     ],
     [
-      "Osteoporosis",
-      15
-    ],
-    [
       "Chronic kidney disease",
       15
     ],
     [
-      "Major depressive disorder",
+      "Osteoporosis",
+      15
+    ],
+    [
+      "Prostate cancer",
       14
     ],
     [
-      "Colorectal cancer",
+      "Glioblastoma",
       13
     ],
     [
       "Parkinson's disease",
-      12
-    ],
-    [
-      "Coronary artery disease",
-      10
-    ],
-    [
-      "Amyotrophic lateral sclerosis",
-      10
+      13
     ]
   ],
   "top_targets": [
     [
       "TNF",
-      94
-    ],
-    [
-      "PI3K",
-      24
+      106
     ],
     [
       "TP53",
-      21
+      30
+    ],
+    [
+      "PI3K",
+      27
     ],
     [
       "mTOR",
-      20
-    ],
-    [
-      "IL6",
-      18
+      26
     ],
     [
       "EGFR",
-      14
+      25
+    ],
+    [
+      "IL6",
+      21
+    ],
+    [
+      "ESR1",
+      15
+    ],
+    [
+      "ACHE",
+      13
     ],
     [
       "APOE",
       13
     ],
     [
-      "ACHE",
-      11
+      "PCSK9",
+      12
     ],
     [
       "SLC5A2",
+      12
+    ],
+    [
+      "BCL2",
       11
+    ],
+    [
+      "AKT1",
+      11
+    ],
+    [
+      "JAK1",
+      10
     ],
     [
       "STAT3",
       10
     ],
     [
-      "BCL2",
-      10
-    ],
-    [
-      "PCSK9",
-      10
-    ],
-    [
-      "ESR1",
-      10
-    ],
-    [
-      "TYK2",
-      9
-    ],
-    [
       "MYC",
-      9
+      10
+    ],
+    [
+      "KRAS",
+      10
     ],
     [
       "HMGCR",
-      9
-    ],
-    [
-      "JAK1",
-      9
+      10
     ],
     [
       "IL33",
-      8
+      9
     ],
     [
-      "IL17A",
-      8
-    ],
-    [
-      "JAK",
-      7
+      "WNT",
+      9
     ]
   ],
   "top_drugs": [
     [
       "IL-17",
-      78
+      92
     ],
     [
       "insulin",
-      44
+      49
     ],
     [
       "metformin",
-      28
-    ],
-    [
-      "statins",
-      18
+      31
     ],
     [
       "sirolimus",
-      17
+      22
+    ],
+    [
+      "statins",
+      20
     ],
     [
       "EP300",
-      14
+      17
     ],
     [
       "IL-18",
+      15
+    ],
+    [
+      "methotrexate",
+      13
+    ],
+    [
+      "gefitinib",
       13
     ],
     [
       "IL-13",
+      12
+    ],
+    [
+      "MB-231",
+      11
+    ],
+    [
+      "IL-33",
       10
     ],
     [
-      "methotrexate",
+      "dexamethasone",
       10
     ],
     [
@@ -226,19 +244,7 @@
       9
     ],
     [
-      "gefitinib",
-      9
-    ],
-    [
-      "MB-231",
-      9
-    ],
-    [
-      "dexamethasone",
-      8
-    ],
-    [
-      "IL-33",
+      "cyclosporine",
       8
     ],
     [
@@ -246,24 +252,20 @@
       7
     ],
     [
-      "celecoxib",
-      6
-    ],
-    [
-      "valproate",
-      6
-    ],
-    [
       "ruxolitinib",
-      6
-    ],
-    [
-      "dupilumab",
-      6
+      7
     ],
     [
       "IL-23",
-      6
+      7
+    ],
+    [
+      "valproate",
+      7
+    ],
+    [
+      "dupilumab",
+      7
     ]
   ]
 }

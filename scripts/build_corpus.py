@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Classify the v7 corpus and nominate candidate disease-target-drug triples.
+"""Classify the v8 corpus and nominate candidate disease-target-drug triples.
 
 This is a triage layer, not a verification layer. The output `candidates.jsonl`
 contains auto-nominated triples with the sentence and matched terms so a human
@@ -11,7 +11,7 @@ import os
 import re
 from collections import Counter, defaultdict
 
-from lexicons import DISEASES, DRUGS, TARGETS
+from lexicons_v8 import DISEASES, DRUGS, TARGETS
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(BASE, "raw")
@@ -293,7 +293,8 @@ def main():
         "../v4/raw/epmc_more.jsonl", "../v4/raw/arxiv_more.jsonl",
         "../v5/raw/epmc_v5.jsonl", "../v5/raw/arxiv_v5.jsonl",
         "../v6/raw/epmc_v6.jsonl", "../v6/raw/arxiv_v6.jsonl",
-        "raw/epmc_v7.jsonl", "raw/arxiv_v7.jsonl",
+        "../v7/raw/epmc_v7.jsonl", "../v7/raw/arxiv_v7.jsonl",
+        "raw/epmc_v8.jsonl", "raw/arxiv_v8.jsonl",
     ]:
         path = os.path.join(BASE, fn)
         if os.path.exists(path):
@@ -313,10 +314,10 @@ def main():
     print("by confidence", Counter(c["confidence"] for c in candidates))
     print("by method", Counter(c["method_families"][0] for c in candidates if c["method_families"]))
 
-    with open(os.path.join(OUT, "corpus_v7.jsonl"), "w", encoding="utf-8") as f:
+    with open(os.path.join(OUT, "corpus_v8.jsonl"), "w", encoding="utf-8") as f:
         for r in records:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    with open(os.path.join(OUT, "candidates_v7.jsonl"), "w", encoding="utf-8") as f:
+    with open(os.path.join(OUT, "candidates_v8.jsonl"), "w", encoding="utf-8") as f:
         for c in sorted(candidates, key=lambda x: (-x["score"], x["disease"], x["target"])):
             f.write(json.dumps(c, ensure_ascii=False) + "\n")
 
@@ -331,7 +332,7 @@ def main():
         "top_targets": Counter(c["target"] for c in candidates).most_common(20),
         "top_drugs": Counter(c["drug"] for c in candidates).most_common(20),
     }
-    with open(os.path.join(OUT, "corpus_stats_v7.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(OUT, "corpus_stats_v8.json"), "w", encoding="utf-8") as f:
         json.dump(stats, f, ensure_ascii=False, indent=2)
     print(json.dumps(stats, ensure_ascii=False, indent=2)[:3000])
 

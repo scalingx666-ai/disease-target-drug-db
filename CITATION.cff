@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this corpus, please cite it and the primary papers for any triples you rely on."
-title: "Disease–Target–Drug Literature Corpus v7"
+title: "Disease–Target–Drug Literature Corpus v8"
 authors:
   - name: "scalingX"
     alias: "scalingx666-ai"
 date-released: "2026-12-10"
 license: "CC-BY-4.0"
 url: "https://github.com/scalingx666-ai/disease-target-drug-db"
-abstract: "27,178 unique biomedical papers, 35 manually curated disease–target–drug triples, and 688 auto-nominated candidates for computational drug discovery."
+abstract: "31,899 unique biomedical papers, 35 manually curated disease–target–drug triples, and 854 auto-nominated candidates for computational drug discovery."
 keywords:
   - biomedical literature
   - drug repurposing

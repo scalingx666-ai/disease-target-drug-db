@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Build the v7 database: 27,000+ paper corpus + 35 curated triples + auto candidates."""
+"""Build the v8 database: 30,000+ paper corpus + 35 curated triples + auto candidates."""
 
 import csv
 import json
@@ -15,9 +15,9 @@ sys.path.insert(0, PARENT)
 
 from papers import PAPERS as V2_PAPERS  # noqa: E402
 from triples import TRIPLES as V2_TRIPLES  # noqa: E402
-from curated_v7 import NEW_PAPERS, NEW_TRIPLES  # noqa: E402
+from curated_v8 import NEW_PAPERS, NEW_TRIPLES  # noqa: E402
 
-DB_PATH = os.path.join(HERE, "disease_target_drug_v7.db")
+DB_PATH = os.path.join(HERE, "disease_target_drug_v8.db")
 RETRIEVED_AT = "2026-12-09"
 
 T1_JOURNALS = {
@@ -198,13 +198,14 @@ def paper_to_row(p, curated=0, source=None, source_id=None):
 
 
 def main():
-    corpus = load_jsonl(os.path.join(HERE, "corpus_v7.jsonl"))
-    candidates = load_jsonl(os.path.join(HERE, "candidates_v7.jsonl"))
+    corpus = load_jsonl(os.path.join(HERE, "corpus_v8.jsonl"))
+    candidates = load_jsonl(os.path.join(HERE, "candidates_v8.jsonl"))
     queries = json.load(open(os.path.join(HERE, "..", "v4", "raw", "queries_large.json"), encoding="utf-8"))
     queries += json.load(open(os.path.join(HERE, "..", "v4", "raw", "queries_more.json"), encoding="utf-8"))
     queries += json.load(open(os.path.join(HERE, "..", "v5", "raw", "queries_v5.json"), encoding="utf-8"))
     queries += json.load(open(os.path.join(HERE, "..", "v6", "raw", "queries_v6.json"), encoding="utf-8"))
-    queries += json.load(open(os.path.join(HERE, "raw", "queries_v7.json"), encoding="utf-8"))
+    queries += json.load(open(os.path.join(HERE, "..", "v7", "raw", "queries_v7.json"), encoding="utf-8"))
+    queries += json.load(open(os.path.join(HERE, "raw", "queries_v8.json"), encoding="utf-8"))
 
     papers = {}
     doi_index = {}
@@ -263,7 +264,7 @@ def main():
             pid = doi_index[doi]
         new_map[p["paper_id"]] = pid
         if pid not in papers:
-            row = paper_to_row(p, curated=1, source="curated_v7", source_id=p["paper_id"])
+            row = paper_to_row(p, curated=1, source="curated_v8", source_id=p["paper_id"])
             row["paper_id"] = pid
             papers[pid] = row
         else:
@@ -424,11 +425,11 @@ def main():
                 for row in conn.execute(f"SELECT * FROM {table}"):
                     w.writerow(row)
 
-        dump("papers", os.path.join(HERE, "papers_v7.csv"))
-        dump("triples", os.path.join(HERE, "triples_v7.csv"))
-        dump("candidate_triples", os.path.join(HERE, "candidate_triples_v7.csv"))
-        dump("queries", os.path.join(HERE, "queries_v7.csv"))
-        dump("methods", os.path.join(HERE, "methods_v7.csv"))
+        dump("papers", os.path.join(HERE, "papers_v8.csv"))
+        dump("triples", os.path.join(HERE, "triples_v8.csv"))
+        dump("candidate_triples", os.path.join(HERE, "candidate_triples_v8.csv"))
+        dump("queries", os.path.join(HERE, "queries_v8.csv"))
+        dump("methods", os.path.join(HERE, "methods_v8.csv"))
     finally:
         conn.close()
 
