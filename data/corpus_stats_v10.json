@@ -1,0 +1,331 @@
+{
+  "papers": 44108,
+  "candidates": 1212,
+  "new_papers": 8030,
+  "new_candidates": 234,
+  "by_confidence": {
+    "high": 177,
+    "medium": 685,
+    "low": 350
+  },
+  "by_tier": {
+    "T2": 32805,
+    "T1": 6906,
+    "preprint": 4397
+  },
+  "by_type": {
+    "journal": 22636,
+    "review": 17075,
+    "preprint": 4397
+  },
+  "by_source": {
+    "europepmc": 42560,
+    "arxiv": 1548
+  },
+  "top_diseases": [
+    [
+      "Leukemia",
+      169
+    ],
+    [
+      "Breast cancer",
+      74
+    ],
+    [
+      "Non-small cell lung cancer",
+      53
+    ],
+    [
+      "Alzheimer's disease",
+      51
+    ],
+    [
+      "Psoriasis",
+      38
+    ],
+    [
+      "Inflammatory bowel disease",
+      37
+    ],
+    [
+      "Type 2 diabetes",
+      37
+    ],
+    [
+      "Rheumatoid arthritis",
+      36
+    ],
+    [
+      "Hepatocellular carcinoma",
+      32
+    ],
+    [
+      "Colorectal cancer",
+      27
+    ],
+    [
+      "Osteoarthritis",
+      27
+    ],
+    [
+      "Idiopathic pulmonary fibrosis",
+      26
+    ],
+    [
+      "Sepsis",
+      24
+    ],
+    [
+      "Major depressive disorder",
+      21
+    ],
+    [
+      "Glioblastoma",
+      20
+    ],
+    [
+      "Prostate cancer",
+      20
+    ],
+    [
+      "Asthma",
+      19
+    ],
+    [
+      "Lymphoma",
+      17
+    ],
+    [
+      "Stroke",
+      17
+    ],
+    [
+      "Gastric cancer",
+      16
+    ],
+    [
+      "Osteoporosis",
+      16
+    ],
+    [
+      "Parkinson's disease",
+      16
+    ],
+    [
+      "Chronic kidney disease",
+      15
+    ],
+    [
+      "Melanoma",
+      13
+    ],
+    [
+      "Polycystic ovary syndrome",
+      13
+    ]
+  ],
+  "top_targets": [
+    [
+      "TNF",
+      139
+    ],
+    [
+      "TP53",
+      47
+    ],
+    [
+      "mTOR",
+      36
+    ],
+    [
+      "EGFR",
+      35
+    ],
+    [
+      "PI3K",
+      34
+    ],
+    [
+      "IL6",
+      34
+    ],
+    [
+      "ESR1",
+      21
+    ],
+    [
+      "ERBB2",
+      18
+    ],
+    [
+      "BCL2",
+      17
+    ],
+    [
+      "APOE",
+      16
+    ],
+    [
+      "WNT",
+      15
+    ],
+    [
+      "PARP1",
+      15
+    ],
+    [
+      "ACHE",
+      14
+    ],
+    [
+      "AKT1",
+      13
+    ],
+    [
+      "AMPK",
+      12
+    ],
+    [
+      "PCSK9",
+      12
+    ],
+    [
+      "JAK1",
+      12
+    ],
+    [
+      "SLC5A2",
+      12
+    ],
+    [
+      "STAT3",
+      12
+    ],
+    [
+      "MYC",
+      12
+    ],
+    [
+      "KRAS",
+      12
+    ],
+    [
+      "CDK4",
+      12
+    ],
+    [
+      "AR",
+      12
+    ],
+    [
+      "NFKB1",
+      12
+    ],
+    [
+      "IL1B",
+      11
+    ]
+  ],
+  "top_drugs": [
+    [
+      "IL-17",
+      119
+    ],
+    [
+      "insulin",
+      84
+    ],
+    [
+      "metformin",
+      39
+    ],
+    [
+      "sirolimus",
+      30
+    ],
+    [
+      "EP300",
+      24
+    ],
+    [
+      "statins",
+      23
+    ],
+    [
+      "IL-18",
+      20
+    ],
+    [
+      "IL-13",
+      15
+    ],
+    [
+      "MB-231",
+      15
+    ],
+    [
+      "methotrexate",
+      15
+    ],
+    [
+      "dexamethasone",
+      14
+    ],
+    [
+      "gefitinib",
+      14
+    ],
+    [
+      "IL-33",
+      11
+    ],
+    [
+      "ruxolitinib",
+      11
+    ],
+    [
+      "olaparib",
+      11
+    ],
+    [
+      "remdesivir",
+      10
+    ],
+    [
+      "baricitinib",
+      9
+    ],
+    [
+      "IL-23",
+      9
+    ],
+    [
+      "valproate",
+      9
+    ],
+    [
+      "celecoxib",
+      9
+    ],
+    [
+      "donepezil",
+      8
+    ],
+    [
+      "trastuzumab",
+      8
+    ],
+    [
+      "cyclosporine",
+      8
+    ],
+    [
+      "IL-12",
+      7
+    ],
+    [
+      "palbociclib",
+      7
+    ]
+  ]
+}
