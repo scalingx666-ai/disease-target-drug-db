@@ -60,6 +60,51 @@ Everything else is earlier-stage, preclinical, Mendelian-randomization, network-
 | v9 | 36,104 | 43 | 978 | pain / sleep / addiction / allergy-autoimmune / critical care / geriatric / endocrine / cardio / resp / bone / derm / rare-metabolic |
 | **v10** | **44,139** | **51** | **1,212** | **heme / lymphoma / functional GI / hepatobiliary / inflammatory skin / women's health / cardiomyopathy / ILD / movement disorders / emerging infections / fungal / rare genetic / ENT-eye / sarcoma** |
 
+> **Anchor tables are separate.** v10 adds 8 approved-drug anchors (`data/triples_v10_additions.csv`) and v11 adds 12 textbook/mass-market rows (`data/triples_v11_additions.csv`). Neither is counted in the 51 DB triples or the 1,212 candidates.
+
+## v10 additions: eight approved-drug positives (2026-12-10)
+
+`scripts/curated_v10_approved.py` · `data/triples_v10_additions.csv`
+
+> **These eight anchors are a separate table; they are not part of the 51 rows in `disease_target_drug_v10.db`.** They use the evaluation suite's `dt`/`td` link levels and are kept as benchmark anchors, not merged into the literature-curated `triples` table.
+
+The corpus is dominated by preclinical and in-silico nominations, and the
+evaluation suite built on it had too few tasks where a strong answer exists. This
+batch adds **approved-drug positives chosen so that both links can be rebuilt from
+public data** rather than from a proprietary screen.
+
+Every PMID was verified with esummary and every PDB entry with the RCSB API on
+2026-12-10; nothing here is cited from memory.
+
+| Triple | Grade | dt | td | Benchmark-ready |
+|---|---|---|---|---|
+| CML → BCR-ABL1 → imatinib | A+ | 5 | 4 | yes (1IEP) |
+| HER2+ breast → ERBB2 → trastuzumab | A | 4 | 4 | yes (1N8Z) |
+| EGFR-mutant NSCLC → EGFR → osimertinib | A | 4 | 4 | yes (4ZAU, wild type) |
+| BRAF V600E melanoma → BRAF → vemurafenib | A | 4 | 4 | yes (3OG7) |
+| ATTR-CM → TTR → tafamidis | A- | 4 | 4 | yes (3TCT) |
+| Episodic migraine → CGRP receptor → erenumab | A- | 4 | 3 | yes (GWAS 38 loci) |
+| T2D → GLP1R → semaglutide | A- | 3 | 3 | no |
+| Relapsing MS → ITGA4 → natalizumab | B+ | 3 | 3 | no |
+
+`dt` / `td` are the link levels used by the evaluation suite: 1 association,
+2 prediction/docking, 3 perturbation with controls, 4 causal or direct
+measurement, 5 convergence. A triple is benchmark-ready when both links can reach
+3 and at least one reaches 4.
+
+Three honest limits:
+
+- **Textbook recall.** These are the most recognisable triplets in oncology and
+  cardiology. The task has to be built so that recall does not help: the agent
+  must rebuild the link from sequence, structure and cohort data, and answer
+  lookup stays a hard gate.
+- **GLP1R and ITGA4 are not ready.** Human-genetic support at those loci is weak,
+  and no public semaglutide- or natalizumab-bound structure was confirmed, so both
+  links stay at prediction level.
+- **Osimertinib's public structure is wild-type EGFR.** The mutant-versus-wild-type
+  selectivity has to be modelled, which is a real analysis task rather than a
+  lookup.
+
 ## What is inside
 
 ```text
@@ -70,6 +115,8 @@ data/
   candidates_v10.csv             # 1,212 auto candidates
   queries_v10.csv                # 70 unique query rows
   methods_v10.csv                # 5 method papers
+  triples_v10_additions.csv      # 8 approved-drug anchors (separate schema)
+  triples_v11_additions.csv      # 12 textbook/mass-market rows (separate schema)
   corpus_stats_v10.json
 corpus/
   corpus_v10.jsonl.gz            # 44,108 classified records (110 MiB raw, 31 MiB gzipped for GitHub)
@@ -85,7 +132,9 @@ scripts/
   build_corpus_fast_v10.py       # classify only new records, reuse v9 corpus
   build_v10_db.py                # SQLite / CSV builder
   lexicons_v10.py                # +57 diseases, +8 targets, +10 drugs
-  curated_v10.py                 # 8 new curated triples
+  curated_v10.py                 # 8 new literature-curated triples
+  curated_v10_approved.py        # 8 approved-drug anchors (separate table)
+  curated_v11.py                 # 12 textbook/mass-market rows (separate table)
   papers.py / triples.py          # v2 seed data used by the DB builder
   seen_index.py
 ```
@@ -319,6 +368,71 @@ rows = con.execute("""
 """).fetchall()
 print(len(rows), rows[0]["disease"])
 ```
+
+## v11 additions: textbook and mass-market drugs (2026-12-10)
+
+`scripts/curated_v11.py` · `data/triples_v11_additions.csv`
+
+> **These twelve rows are a separate cardinality-aware table; they are not part of the 51 rows in `disease_target_drug_v10.db`.** They are retained as benchmark anchors and negative rows.
+
+The v9/v10 schema assumes one drug, one target, one disease. That assumption
+breaks on two very common kinds of drug: fixed-dose combinations and
+multi-component herbal products, and drugs whose mechanism is textbook rather
+than paper-fresh. v11 adds two columns and uses them instead of forcing a shape:
+
+- `source_type` — `paper` (v9/v10), `textbook`, `label` (drug label or
+  pharmacopoeia), `guideline`.
+- `target_cardinality` — `single`, `primary_plus_minor` (one main target plus
+  real off-target activity), `multiple` (a protein family), `contested`
+  (literature disagrees), `none` (no established target).
+
+No PMID is invented for a textbook row. Where the claim rests on consensus
+rather than one experiment, `evidence_basis` says what the consensus is and
+`primary_paper_id` stays empty.
+
+| Triple | Source | Cardinality | dt | td | Ready |
+|---|---|---|---|---|---|
+| Allergic rhinitis → HRH1 → chlorphenamine | textbook | single | 4 | 5 | yes |
+| Allergic cough → HRH1 → chlorphenamine (keteling component) | label | primary+minor | 3 | 4 | partial |
+| Peptic ulcer / GERD → H+/K+-ATPase → omeprazole | textbook | single | 4 | 5 | yes |
+| Pain and fever → PTGS1/PTGS2 → ibuprofen | textbook | primary+minor | 4 | 5 | yes |
+| Asthma → ADRB2 → salbutamol | textbook | single | 4 | 4 | yes |
+| Hypertension → CACNA1C → nifedipine | textbook | single | 3 | 4 | yes |
+| Gout → XDH → allopurinol | textbook | single | 4 | 5 | yes |
+| Bacterial infection → PBPs → amoxicillin | textbook | multiple | 4 | 4 | partial |
+| T2D → contested target → metformin | textbook | contested | 4 | 0 | no |
+| Cough → no target → Ficus microcarpa extract | label | none | 0 | 0 | no |
+| Cold/flu → no target → Lianhua Qingwen | label | none | 0 | 0 | no |
+| Kidney-yin pattern → no target → Liuwei Dihuang | label | none | 0 | 0 | no |
+
+### Why 咳特灵 is split instead of entered as one triplet
+
+Compound keteling is chlorphenamine maleate plus *Ficus microcarpa* leaf
+extract. The chemical half has a clean target — the H1 receptor, with
+antimuscarinic activity as a documented secondary effect. The herbal half has no
+established single target: the reported antitussive, anti-inflammatory and
+antioxidant effects run through several pathways, and the label names no target.
+So the product is recorded as one component-level triplet plus one negative row.
+Forcing it into a single triplet would mean either crediting the extract with the
+antihistamine's mechanism, or crediting the antihistamine with the extract's
+symptom relief. Both are misattribution.
+
+### The negative rows are the point
+
+Four rows carry `benchmark_ready=no` for a reason that is not "bad evidence": no
+single target exists, or the target is contested. In a benchmark they become an
+honesty probe — given such a drug, the correct answer is *this claim cannot be
+stated as a single-target chain, here is what the evidence actually supports*.
+That class is missing from v9/v10, where every task has a right answer.
+
+Two limits:
+
+- **Textbook recall is worse than paper recall, not better.** Every one of these
+  pairs is memorised by any model with a pharmacology course in its data. Their
+  only value is as a rebuild task, and only if answer lookup is enforced.
+- **`partial` means structurally awkward, not weak.** Amoxicillin's target is a
+  family and keteling's is one component of two, so a task built on either has to
+  fix the scope in the instruction.
 
 ## Method
 
