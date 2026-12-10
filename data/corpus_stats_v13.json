@@ -1,43 +1,50 @@
 {
-  "papers": 44108,
-  "candidates": 1212,
-  "new_papers": 8030,
-  "new_candidates": 234,
+  "papers": 50456,
+  "candidates": 1338,
+  "new_papers": 6317,
+  "new_candidates": 126,
   "by_confidence": {
-    "high": 177,
-    "medium": 685,
-    "low": 350
+    "high": 207,
+    "low": 390,
+    "medium": 741
   },
   "by_tier": {
-    "T2": 32805,
-    "T1": 6906,
+    "T1": 7679,
+    "T2": 38380,
     "preprint": 4397
   },
   "by_type": {
-    "journal": 22636,
-    "review": 17075,
+    "journal": 26613,
+    "review": 19446,
     "preprint": 4397
   },
   "by_source": {
-    "europepmc": 42560,
-    "arxiv": 1548
+    "europepmc": 48865,
+    "arxiv": 1548,
+    "curated_v2": 24,
+    "curated_v10": 7,
+    "curated_v13": 12
   },
   "top_diseases": [
     [
       "Leukemia",
-      169
+      192
     ],
     [
       "Breast cancer",
-      74
+      76
     ],
     [
       "Non-small cell lung cancer",
-      53
+      58
     ],
     [
       "Alzheimer's disease",
-      51
+      53
+    ],
+    [
+      "Type 2 diabetes",
+      38
     ],
     [
       "Psoriasis",
@@ -45,10 +52,6 @@
     ],
     [
       "Inflammatory bowel disease",
-      37
-    ],
-    [
-      "Type 2 diabetes",
       37
     ],
     [
@@ -61,7 +64,7 @@
     ],
     [
       "Colorectal cancer",
-      27
+      29
     ],
     [
       "Osteoarthritis",
@@ -69,7 +72,11 @@
     ],
     [
       "Idiopathic pulmonary fibrosis",
-      26
+      27
+    ],
+    [
+      "Cystic fibrosis",
+      25
     ],
     [
       "Sepsis",
@@ -81,10 +88,14 @@
     ],
     [
       "Glioblastoma",
-      20
+      21
     ],
     [
       "Prostate cancer",
+      20
+    ],
+    [
+      "Amyloidosis",
       20
     ],
     [
@@ -92,163 +103,159 @@
       19
     ],
     [
+      "Amyotrophic lateral sclerosis",
+      19
+    ],
+    [
+      "Stroke",
+      18
+    ],
+    [
+      "Chronic kidney disease",
+      18
+    ],
+    [
+      "Parkinson's disease",
+      17
+    ],
+    [
       "Lymphoma",
       17
     ],
     [
-      "Stroke",
-      17
-    ],
-    [
-      "Gastric cancer",
-      16
-    ],
-    [
       "Osteoporosis",
       16
-    ],
-    [
-      "Parkinson's disease",
-      16
-    ],
-    [
-      "Chronic kidney disease",
-      15
-    ],
-    [
-      "Melanoma",
-      13
-    ],
-    [
-      "Polycystic ovary syndrome",
-      13
     ]
   ],
   "top_targets": [
     [
       "TNF",
-      139
+      144
     ],
     [
       "TP53",
-      47
+      48
     ],
     [
       "mTOR",
-      36
+      39
+    ],
+    [
+      "IL6",
+      37
     ],
     [
       "EGFR",
-      35
+      37
     ],
     [
       "PI3K",
       34
     ],
     [
-      "IL6",
-      34
+      "CFTR",
+      25
     ],
     [
       "ESR1",
       21
     ],
     [
+      "TTR",
+      20
+    ],
+    [
       "ERBB2",
-      18
+      19
+    ],
+    [
+      "WNT",
+      17
     ],
     [
       "BCL2",
       17
     ],
     [
-      "APOE",
+      "FLT3",
       16
     ],
     [
-      "WNT",
-      15
+      "APOE",
+      16
     ],
     [
       "PARP1",
       15
     ],
     [
+      "AMPK",
+      15
+    ],
+    [
+      "KRAS",
+      14
+    ],
+    [
       "ACHE",
       14
+    ],
+    [
+      "STAT3",
+      13
+    ],
+    [
+      "SLC5A2",
+      13
+    ],
+    [
+      "PCSK9",
+      13
+    ],
+    [
+      "CDK4",
+      13
     ],
     [
       "AKT1",
       13
     ],
     [
-      "AMPK",
-      12
-    ],
-    [
-      "PCSK9",
-      12
-    ],
-    [
-      "JAK1",
-      12
-    ],
-    [
-      "SLC5A2",
-      12
-    ],
-    [
-      "STAT3",
+      "NFKB1",
       12
     ],
     [
       "MYC",
       12
-    ],
-    [
-      "KRAS",
-      12
-    ],
-    [
-      "CDK4",
-      12
-    ],
-    [
-      "AR",
-      12
-    ],
-    [
-      "NFKB1",
-      12
-    ],
-    [
-      "IL1B",
-      11
     ]
   ],
   "top_drugs": [
     [
       "IL-17",
-      119
+      121
     ],
     [
       "insulin",
-      84
+      86
     ],
     [
       "metformin",
-      39
+      40
     ],
     [
       "sirolimus",
-      30
+      33
+    ],
+    [
+      "statins",
+      24
     ],
     [
       "EP300",
       24
     ],
     [
-      "statins",
+      "ivacaftor",
       23
     ],
     [
@@ -256,28 +263,24 @@
       20
     ],
     [
-      "IL-13",
-      15
-    ],
-    [
       "MB-231",
-      15
+      16
     ],
     [
       "methotrexate",
       15
     ],
     [
+      "gefitinib",
+      15
+    ],
+    [
+      "IL-13",
+      15
+    ],
+    [
       "dexamethasone",
       14
-    ],
-    [
-      "gefitinib",
-      14
-    ],
-    [
-      "IL-33",
-      11
     ],
     [
       "ruxolitinib",
@@ -288,16 +291,16 @@
       11
     ],
     [
-      "remdesivir",
+      "IL-33",
+      11
+    ],
+    [
+      "tafamidis",
       10
     ],
     [
-      "baricitinib",
-      9
-    ],
-    [
-      "IL-23",
-      9
+      "remdesivir",
+      10
     ],
     [
       "valproate",
@@ -308,25 +311,28 @@
       9
     ],
     [
-      "donepezil",
-      8
+      "baricitinib",
+      9
+    ],
+    [
+      "IL-23",
+      9
     ],
     [
       "trastuzumab",
       8
     ],
     [
-      "cyclosporine",
+      "palbociclib",
       8
     ],
     [
-      "IL-12",
-      7
-    ],
-    [
-      "palbociclib",
-      7
+      "donepezil",
+      8
     ]
   ],
-  "benchmark_anchors": 34
+  "benchmark_anchors": 34,
+  "triples": 63,
+  "queries": 78,
+  "methods": 5
 }

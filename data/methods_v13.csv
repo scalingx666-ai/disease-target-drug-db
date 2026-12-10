@@ -1,6 +1,6 @@
 method_id,name,category,description,paper_id,url
-txbench-pp,TxBench-PP,Benchmark / agent evaluation,"100-evaluation benchmark for AI agents on small-molecule preclinical pharmacology, including target engagement and causal target validation.",,https://arxiv.org/abs/2606.19245
+drugklm,DrugKLM,LLM + knowledge graph,Hybrid framework combining biomedical knowledge-graph structure with LLM mechanistic reasoning for therapeutic prioritization.,doi:10.48550/arxiv.2604.19815,https://arxiv.org/abs/2604.19815
 frogent,FROGENT,Multi-agent drug design,End-to-end multi-agent system that plans and executes full-process drug design with specialized tools.,doi:10.48550/arxiv.2508.10760,https://arxiv.org/abs/2508.10760
 k-paths,K-Paths,Knowledge-graph reasoning,Model-agnostic retrieval of diverse multi-hop paths from biomedical knowledge graphs for drug repurposing and interaction prediction.,doi:10.1145/3711896.3737011,https://arxiv.org/abs/2502.13344
-drugklm,DrugKLM,LLM + knowledge graph,Hybrid framework combining biomedical knowledge-graph structure with LLM mechanistic reasoning for therapeutic prioritization.,doi:10.48550/arxiv.2604.19815,https://arxiv.org/abs/2604.19815
 lladr,LLaDR,LLM-assisted repurposing,LLM-assisted biomedical concept representation for drug repurposing.,doi:10.48550/arxiv.2510.12181,https://arxiv.org/abs/2510.12181
+txbench-pp,TxBench-PP,Benchmark / agent evaluation,"100-evaluation benchmark for AI agents on small-molecule preclinical pharmacology, including target engagement and causal target validation.",,https://arxiv.org/abs/2606.19245

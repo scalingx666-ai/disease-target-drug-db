@@ -1,0 +1,122 @@
+[
+  {
+    "source": "europepmc",
+    "tag": "E13_rare_metabolic",
+    "query": "(\"Gaucher disease\" OR \"Fabry disease\" OR \"Pompe disease\" OR \"phenylketonuria\" OR \"primary hyperoxaluria\" OR \"Wilson disease\" OR \"hereditary tyrosinemia\") AND (\"drug repurposing\" OR \"target identification\" OR \"therapeutic target\" OR \"enzyme replacement\" OR \"pharmacological chaperone\") AND (FIRST_PDATE:[2024-01-01 TO 2026-12-31])",
+    "hits": 2783,
+    "pages": 2,
+    "fetched_new": 869,
+    "skipped": {
+      "accepted": 6305,
+      "exact_doi": 812,
+      "missing_title_or_abstract": 627,
+      "exact_title": 6,
+      "vector": 2
+    }
+  },
+  {
+    "source": "europepmc",
+    "tag": "E13_amyloidosis",
+    "query": "(\"transthyretin amyloidosis\" OR \"ATTR amyloidosis\" OR \"AL amyloidosis\" OR \"light chain amyloidosis\" OR \"amyloid cardiomyopathy\") AND (\"RNA interference\" OR \"stabilizer\" OR \"fibril\" OR \"drug repurposing\" OR \"therapeutic target\") AND (FIRST_PDATE:[2024-01-01 TO 2026-12-31])",
+    "hits": 1665,
+    "pages": 2,
+    "fetched_new": 869,
+    "skipped": {
+      "accepted": 6305,
+      "exact_doi": 812,
+      "missing_title_or_abstract": 627,
+      "exact_title": 6,
+      "vector": 2
+    }
+  },
+  {
+    "source": "europepmc",
+    "tag": "E13_neuromuscular",
+    "query": "(\"spinal muscular atrophy\" OR \"Duchenne muscular dystrophy\" OR \"myotonic dystrophy\" OR \"facioscapulohumeral dystrophy\" OR \"amyotrophic lateral sclerosis\") AND (\"drug repurposing\" OR \"target identification\" OR \"therapeutic target\" OR \"splice switching\" OR \"gene therapy\") AND (FIRST_PDATE:[2024-01-01 TO 2026-12-31])",
+    "hits": 8898,
+    "pages": 2,
+    "fetched_new": 732,
+    "skipped": {
+      "accepted": 6305,
+      "exact_doi": 812,
+      "missing_title_or_abstract": 627,
+      "exact_title": 6,
+      "vector": 2
+    }
+  },
+  {
+    "source": "europepmc",
+    "tag": "E13_complement",
+    "query": "(\"neuromyelitis optica\" OR \"myasthenia gravis\" OR \"atypical hemolytic uremic syndrome\" OR \"C3 glomerulopathy\" OR \"hereditary angioedema\") AND (\"complement\" OR \"target\" OR \"drug\") AND (FIRST_PDATE:[2024-01-01 TO 2026-12-31])",
+    "hits": 10523,
+    "pages": 2,
+    "fetched_new": 861,
+    "skipped": {
+      "accepted": 6305,
+      "exact_doi": 812,
+      "missing_title_or_abstract": 627,
+      "exact_title": 6,
+      "vector": 2
+    }
+  },
+  {
+    "source": "europepmc",
+    "tag": "E13_precision_onc",
+    "query": "(\"NTRK fusion\" OR \"RET fusion\" OR \"ROS1 fusion\" OR \"ALK fusion\" OR \"KRAS G12C\" OR \"IDH1 mutant\" OR \"FLT3 ITD\") AND (\"targeted therapy\" OR \"resistance\" OR \"drug repurposing\") AND (FIRST_PDATE:[2024-01-01 TO 2026-12-31])",
+    "hits": 7719,
+    "pages": 2,
+    "fetched_new": 835,
+    "skipped": {
+      "accepted": 6305,
+      "exact_doi": 812,
+      "missing_title_or_abstract": 627,
+      "exact_title": 6,
+      "vector": 2
+    }
+  },
+  {
+    "source": "europepmc",
+    "tag": "E13_rna_therapeutics",
+    "query": "(\"small interfering RNA\" OR \"antisense oligonucleotide\" OR \"mRNA therapeutic\" OR \"RNA editing\" OR \"CRISPR therapy\") AND (\"rare disease\" OR \"target\" OR \"clinical trial\") AND (FIRST_PDATE:[2024-01-01 TO 2026-12-31])",
+    "hits": 26715,
+    "pages": 2,
+    "fetched_new": 771,
+    "skipped": {
+      "accepted": 6305,
+      "exact_doi": 812,
+      "missing_title_or_abstract": 627,
+      "exact_title": 6,
+      "vector": 2
+    }
+  },
+  {
+    "source": "europepmc",
+    "tag": "E13_genetic_lung",
+    "query": "(\"cystic fibrosis\" OR \"primary ciliary dyskinesia\" OR \"alpha-1 antitrypsin deficiency\" OR \"Birt-Hogg-Dube syndrome\" OR \"lymphangioleiomyomatosis\") AND (\"target\" OR \"drug\" OR \"CFTR modulator\") AND (FIRST_PDATE:[2024-01-01 TO 2026-12-31])",
+    "hits": 18536,
+    "pages": 2,
+    "fetched_new": 898,
+    "skipped": {
+      "accepted": 6305,
+      "exact_doi": 812,
+      "missing_title_or_abstract": 627,
+      "exact_title": 6,
+      "vector": 2
+    }
+  },
+  {
+    "source": "europepmc",
+    "tag": "E13_rare_kidney",
+    "query": "(\"autosomal dominant polycystic kidney disease\" OR \"Alport syndrome\" OR \"focal segmental glomerulosclerosis\" OR \"nephrotic syndrome\" OR \"primary hyperoxaluria\") AND (\"drug repurposing\" OR \"target identification\" OR \"therapeutic target\") AND (FIRST_PDATE:[2024-01-01 TO 2026-12-31])",
+    "hits": 1726,
+    "pages": 2,
+    "fetched_new": 633,
+    "skipped": {
+      "accepted": 6305,
+      "exact_doi": 812,
+      "missing_title_or_abstract": 627,
+      "exact_title": 6,
+      "vector": 2
+    }
+  }
+]
