@@ -32,7 +32,7 @@ configs:
 
 > **Snapshot: 2026-12-10** · **44,139 unique papers** · **51 curated triples** · **20 benchmark anchors** · **1,212 auto-nominated candidates** · 14 new disease-area queries
 >
-> v11 keeps the v10 corpus (44,139 papers) and adds a cardinality-aware **benchmark_anchors** table: 8 approved-drug anchors, 12 textbook/label/mass-market rows, including the two-component 咳特灵 split. **Paper count is not triple count.**
+> v11 keeps the v10 corpus (44,139 papers) and adds a cardinality-aware **benchmark_anchors** table: 8 approved-drug anchors and 12 textbook, label, or negative rows, including the two-component 咳特灵 split. **Paper count is not triple count.**
 
 [![Papers](https://img.shields.io/badge/papers-44%2C139-blue)](#what-is-inside)
 [![Curated](https://img.shields.io/badge/curated%20triples-51-green)](#curated-triples-51)
@@ -65,7 +65,20 @@ Everything else is earlier-stage, preclinical, Mendelian-randomization, network-
 | v10 | 44,139 | 51 | 1,212 | heme / lymphoma / functional GI / hepatobiliary / inflammatory skin / women's health / cardiomyopathy / ILD / movement disorders / emerging infections / fungal / rare genetic / ENT-eye / sarcoma |
 | **v11** | **44,139** | **51** | **1,212** | **same corpus, plus 20 benchmark anchors in a cardinality-aware `benchmark_anchors` table** |
 
-> **Anchors are separate from the 51 paper-backed triples.** v11 loads 8 approved-drug anchors and 12 textbook/label/mass-market rows into the `benchmark_anchors` table. They are counted separately from the 51 `triples` and the 1,212 candidates.
+> **Anchors are separate from the 51 paper-backed triples.** v11 loads 8 approved-drug anchors and 12 textbook, label, or negative rows into the `benchmark_anchors` table. They are counted separately from the 51 `triples` and the 1,212 candidates.
+
+## Benchmark anchors (20)
+
+`benchmark_anchors` is a separate table in `disease_target_drug_v11.db`. It does not pretend that every claim is a single-target chain.
+
+| Anchor type | Count | Examples |
+|---|---:|---|
+| Approved-drug positive | 8 | CML → BCR-ABL1 → imatinib; HER2+ breast → ERBB2 → trastuzumab; ATTR-CM → TTR → tafamidis |
+| Textbook / label single-target | 8 | Allergic rhinitis → HRH1 → chlorphenamine; GERD → H+/K+-ATPase → omeprazole; gout → XDH → allopurinol |
+| Label combination (component-level) | 1 | 咳特灵 → HRH1 → chlorphenamine, with the herbal component kept separate |
+| Negative / no single target | 3 | 咳特灵 herbal component (*Ficus microcarpa* extract); Lianhua Qingwen; Liuwei Dihuang |
+
+The 咳特灵 case is deliberately split into two rows: `allergic-cough-hrh1-chlorphenamine` (chemical component, H1 receptor, `benchmark_ready=partial`) and `cough-none-ficus-microcarpa-extract` (herbal component, no established single target, `benchmark_ready=no`). The full table is `data/benchmark_anchors_v11.csv`.
 
 ## v10 additions: eight approved-drug positives (2026-12-10)
 
@@ -122,7 +135,7 @@ data/
   queries_v11.csv                # 70 unique query rows
   methods_v11.csv                # 5 method papers
   triples_v10_additions.csv      # 8 approved-drug anchors (source CSV)
-  triples_v11_additions.csv      # 12 textbook/mass-market rows (source CSV)
+  triples_v11_additions.csv      # 12 textbook/label/negative rows (source CSV)
   corpus_stats_v11.json
 corpus/
   corpus_v10.jsonl.gz            # 44,108 classified records (110 MiB raw, 31 MiB gzipped for GitHub)
@@ -141,7 +154,7 @@ scripts/
   lexicons_v10.py                # +57 diseases, +8 targets, +10 drugs
   curated_v10.py                 # 8 new literature-curated triples
   curated_v10_approved.py        # 8 approved-drug anchors (separate table)
-  curated_v11.py                 # 12 textbook/mass-market rows (separate table)
+  curated_v11.py                 # 12 textbook/label/negative rows (separate table)
   papers.py / triples.py          # v2 seed data used by the DB builder
   seen_index.py
 ```
