@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this corpus, please cite it and the primary papers for any triples you rely on."
-title: "Disease–Target–Intervention Literature Corpus v18"
+title: "Disease–Target–Intervention Literature Corpus v19"
 authors:
   - name: "scalingX"
     alias: "scalingx666-ai"
 date-released: "2026-12-10"
 license: "CC-BY-4.0"
 url: "https://github.com/scalingx666-ai/disease-target-drug-db"
-abstract: "50,556 unique biomedical papers, 163 manually curated paper-backed disease–target–intervention triples (63 drug + 100 intervention), 34 cardinality-aware benchmark anchors (approved-drug, textbook, label, combination, and target-less claims), and 1,338 auto-nominated candidates for computational intervention discovery. v18 adds 20 PubMed-verified phase-3 cardiometabolic, renal, respiratory, immunologic, hematologic, and neurologic rows, including semaglutide, dapagliflozin, finerenone, bempedoic acid, evinacumab, mavacamten, tezepelumab, bimekizumab, upadacitinib, risankizumab, iptacopan, pegcetacoplan, ravulizumab, efgartigimod, rozanolixizumab, zilucoplan, ocrelizumab, ofatumumab, ublituximab, and sutimlimab. The schema keeps computational_role and validation_boundary separate; all 20 v18 rows are computational_role=none."
+abstract: "50,576 unique biomedical papers, 183 manually curated paper-backed disease–target–intervention triples (63 drug + 120 intervention), 34 cardinality-aware benchmark anchors (approved-drug, textbook, label, combination, and target-less claims), and 1,338 auto-nominated candidates for computational intervention discovery. v19 adds 20 PubMed-verified phase-3 ophthalmology, vaccine, antiviral, neuropsychiatry, cardiovascular/renal, and lupus rows, including aflibercept, faricimab, avacincaptad pegol, ranibizumab, RSVPreF3 OA, 9-valent HPV vaccine, PCV20, TAK-003, nirmatrelvir, remdesivir, fostemsavir, lenacapavir, erenumab, rimegepant, esketamine, valbenazine, vericiguat, omecamtiv mecarbil, sparsentan, and anifrolumab. The schema keeps computational_role and validation_boundary separate; all 20 v19 rows are computational_role=none."
 keywords:
   - biomedical literature
   - drug repurposing
