@@ -327,5 +327,6 @@
       "palbociclib",
       7
     ]
-  ]
+  ],
+  "benchmark_anchors": 20
 }
