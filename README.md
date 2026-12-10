@@ -9,6 +9,8 @@
 [![Candidates](https://img.shields.io/badge/auto%20candidates-688-orange)](#auto-nominated-candidates)
 [![License](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](LICENSE)
 
+**Mirrors:** [GitHub](https://github.com/scalingx666-ai/disease-target-drug-db) · [Hugging Face Dataset](https://huggingface.co/datasets/scalingX/disease-target-drug-db)
+
 ## The one-paragraph result
 
 This repository is a **literature-scale paper pool plus a small, manually curated evidence layer** for computational disease–target–drug discovery. It is built to answer a narrow question: *which papers actually connect a specific disease, a specific target, a specific drug, and a computational or data-driven discovery method?*
