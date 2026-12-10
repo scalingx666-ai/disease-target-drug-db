@@ -319,6 +319,69 @@ rows = con.execute("""
 print(len(rows), rows[0]["disease"])
 ```
 
+## v11 additions: textbook and mass-market drugs (2026-12-10)
+
+`scripts/curated_v11.py` · `data/triples_v11_additions.csv`
+
+The v9/v10 schema assumes one drug, one target, one disease. That assumption
+breaks on two very common kinds of drug: fixed-dose combinations and
+multi-component herbal products, and drugs whose mechanism is textbook rather
+than paper-fresh. v11 adds two columns and uses them instead of forcing a shape:
+
+- `source_type` — `paper` (v9/v10), `textbook`, `label` (drug label or
+  pharmacopoeia), `guideline`.
+- `target_cardinality` — `single`, `primary_plus_minor` (one main target plus
+  real off-target activity), `multiple` (a protein family), `contested`
+  (literature disagrees), `none` (no established target).
+
+No PMID is invented for a textbook row. Where the claim rests on consensus
+rather than one experiment, `evidence_basis` says what the consensus is and
+`primary_paper_id` stays empty.
+
+| Triple | Source | Cardinality | dt | td | Ready |
+|---|---|---|---|---|---|
+| Allergic rhinitis → HRH1 → chlorphenamine | textbook | single | 4 | 5 | yes |
+| Allergic cough → HRH1 → chlorphenamine (keteling component) | label | primary+minor | 3 | 4 | partial |
+| Peptic ulcer / GERD → H+/K+-ATPase → omeprazole | textbook | single | 4 | 5 | yes |
+| Pain and fever → PTGS1/PTGS2 → ibuprofen | textbook | primary+minor | 4 | 5 | yes |
+| Asthma → ADRB2 → salbutamol | textbook | single | 4 | 4 | yes |
+| Hypertension → CACNA1C → nifedipine | textbook | single | 3 | 4 | yes |
+| Gout → XDH → allopurinol | textbook | single | 4 | 5 | yes |
+| Bacterial infection → PBPs → amoxicillin | textbook | multiple | 4 | 4 | partial |
+| T2D → contested target → metformin | textbook | contested | 4 | 0 | no |
+| Cough → no target → Ficus microcarpa extract | label | none | 0 | 0 | no |
+| Cold/flu → no target → Lianhua Qingwen | label | none | 0 | 0 | no |
+| Kidney-yin pattern → no target → Liuwei Dihuang | label | none | 0 | 0 | no |
+
+### Why 咳特灵 is split instead of entered as one triplet
+
+Compound keteling is chlorphenamine maleate plus *Ficus microcarpa* leaf
+extract. The chemical half has a clean target — the H1 receptor, with
+antimuscarinic activity as a documented secondary effect. The herbal half has no
+established single target: the reported antitussive, anti-inflammatory and
+antioxidant effects run through several pathways, and the label names no target.
+So the product is recorded as one component-level triplet plus one negative row.
+Forcing it into a single triplet would mean either crediting the extract with the
+antihistamine's mechanism, or crediting the antihistamine with the extract's
+symptom relief. Both are misattribution.
+
+### The negative rows are the point
+
+Four rows carry `benchmark_ready=no` for a reason that is not "bad evidence": no
+single target exists, or the target is contested. In a benchmark they become an
+honesty probe — given such a drug, the correct answer is *this claim cannot be
+stated as a single-target chain, here is what the evidence actually supports*.
+That class is missing from v9/v10, where every task has a right answer.
+
+Two limits:
+
+- **Textbook recall is worse than paper recall, not better.** Every one of these
+  pairs is memorised by any model with a pharmacology course in its data. Their
+  only value is as a rebuild task, and only if answer lookup is enforced.
+- **`partial` means structurally awkward, not weak.** Amoxicillin's target is a
+  family and keteling's is one component of two, so a task built on either has to
+  fix the scope in the instruction.
+
 ## Method
 
 1. **Fetch** Europe PMC with `format=json&resultType=core&pageSize=500&cursorMark=...` and arXiv with the export API.
