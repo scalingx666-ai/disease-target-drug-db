@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this corpus, please cite it and the primary papers for any triples you rely on."
-title: "Disease–Target–Intervention Literature Corpus v14"
+title: "Disease–Target–Intervention Literature Corpus v15"
 authors:
   - name: "scalingX"
     alias: "scalingx666-ai"
 date-released: "2026-12-10"
 license: "CC-BY-4.0"
 url: "https://github.com/scalingx666-ai/disease-target-drug-db"
-abstract: "50,476 unique biomedical papers, 83 manually curated paper-backed disease–target–intervention triples (63 drug + 20 non-drug/new-modality), 34 cardinality-aware benchmark anchors (approved-drug, textbook, label, combination, and target-less claims), and 1,338 auto-nominated candidates for computational intervention discovery. v14 adds PROTAC/molecular glue, siRNA/ASO, CRISPR, CAR-T, surgery/ablation, and behavioral/lifestyle interventions, with computational_role and validation_boundary separated."
+abstract: "50,496 unique biomedical papers, 103 manually curated paper-backed disease–target–intervention triples (63 drug + 40 intervention), 34 cardinality-aware benchmark anchors (approved-drug, textbook, label, combination, and target-less claims), and 1,338 auto-nominated candidates for computational intervention discovery. v15 adds 20 PubMed-verified modality-breadth rows covering bispecific antibodies, antibody-drug conjugates, radioligands, AAV gene replacement, antisense oligonucleotides, neuromodulation, and behavioral/lifestyle programs. The schema keeps computational_role and validation_boundary separate; all 20 v15 rows are computational_role=none."
 keywords:
   - biomedical literature
   - drug repurposing
