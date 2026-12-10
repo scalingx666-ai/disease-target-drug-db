@@ -78,7 +78,7 @@ Everything else is earlier-stage, preclinical, Mendelian-randomization, network-
 | Label combination (component-level) | 1 | 咳特灵 → HRH1 → chlorphenamine, with the herbal component kept separate |
 | Negative / no single target | 3 | 咳特灵 herbal component (*Ficus microcarpa* extract); Lianhua Qingwen; Liuwei Dihuang |
 
-The 咳特灵 case is deliberately split into two rows: `allergic-cough-hrh1-chlorphenamine` (chemical component, H1 receptor, `benchmark_ready=partial`) and `cough-none-ficus-microcarpa-extract` (herbal component, no established single target, `benchmark_ready=no`). The full table is `data/benchmark_anchors_v11.csv`.
+The 咳特灵 case is deliberately split into two rows: `allergic-cough-hrh1-chlorphenamine` (chemical component; H1 is the primary target, with antimuscarinic M-receptor blockade and CNS sedation recorded as secondary effects; `benchmark_ready=partial`) and `cough-none-ficus-microcarpa-extract` (herbal component with vitexin/orientin flavonoids but no established single target; `benchmark_ready=no`). The full table is `data/benchmark_anchors_v11.csv`.
 
 ## v10 additions: eight approved-drug positives (2026-12-10)
 
