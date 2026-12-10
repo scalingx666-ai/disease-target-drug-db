@@ -11,7 +11,7 @@ from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PARENT = os.path.dirname(HERE)
-sys.path.insert(0, PARENT)
+sys.path.insert(0, HERE)
 
 from papers import PAPERS as V2_PAPERS  # noqa: E402
 from triples import TRIPLES as V2_TRIPLES  # noqa: E402

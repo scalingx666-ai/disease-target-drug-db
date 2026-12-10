@@ -54,7 +54,7 @@ raw/
 scripts/
   fetch_v8.py                    # 12 new disease-area queries + seen-index filter
   build_corpus_fast.py           # classify only new records, reuse v7 corpus
-  build_v7_db.py                 # SQLite / CSV builder
+  build_v8_db.py                 # SQLite / CSV builder
   lexicons_v8.py                 # 61 new diseases, 106 new targets, 158 new drugs
   seen_index.py
 ```
@@ -321,11 +321,11 @@ print(len(rows), rows[0]["disease"])
 ```bash
 python3 fetch_v8.py
 python3 build_corpus_fast.py
-python3 build_v7_db.py
+python3 build_v8_db.py
 python3 seen_index.py --db disease_target_drug_v8.db --out seen_index
 ```
 
-`build_corpus_fast.py` reuses `../v7/corpus_v7.jsonl` and classifies only the new v8 records. `build_v7_db.py` loads the v4–v8 query logs.
+`build_corpus_fast.py` reuses `../v7/corpus_v7.jsonl` and classifies only the new v8 records. `build_v8_db.py` loads the v4–v8 query logs.
 
 ## License and attribution
 
