@@ -2,3 +2,7 @@
 __pycache__/
 *.pyc
 *.tmp
+
+# large local build artifacts (published via release assets / Hugging Face)
+*.db
+data/papers_v*.csv
