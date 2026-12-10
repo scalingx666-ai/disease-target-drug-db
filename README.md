@@ -32,6 +32,47 @@ Everything else is earlier-stage, preclinical, Mendelian-randomization, network-
 | v8 | 31,899 | 35 | 854 | infectious / NTD / pediatric / women / urology / hep-GI / neuro / heme / derm / eye-ENT / oral / rare |
 | **v9** | **36,104** | **43** | **978** | **pain / sleep / addiction / allergy-autoimmune / critical care / geriatric / endocrine / cardio / resp / bone / derm / rare-metabolic** |
 
+## v10 additions: eight approved-drug positives (2026-12-10)
+
+`scripts/curated_v10.py` · `data/triples_v10_additions.csv`
+
+The corpus is dominated by preclinical and in-silico nominations, and the
+evaluation suite built on it had too few tasks where a strong answer exists. This
+batch adds **approved-drug positives chosen so that both links can be rebuilt from
+public data** rather than from a proprietary screen.
+
+Every PMID was verified with esummary and every PDB entry with the RCSB API on
+2026-12-10; nothing here is cited from memory.
+
+| Triple | Grade | dt | td | Benchmark-ready |
+|---|---|---|---|---|
+| CML → BCR-ABL1 → imatinib | A+ | 5 | 4 | yes (1IEP) |
+| HER2+ breast → ERBB2 → trastuzumab | A | 4 | 4 | yes (1N8Z) |
+| EGFR-mutant NSCLC → EGFR → osimertinib | A | 4 | 4 | yes (4ZAU, wild type) |
+| BRAF V600E melanoma → BRAF → vemurafenib | A | 4 | 4 | yes (3OG7) |
+| ATTR-CM → TTR → tafamidis | A- | 4 | 4 | yes (3TCT) |
+| Episodic migraine → CGRP receptor → erenumab | A- | 4 | 3 | yes (GWAS 38 loci) |
+| T2D → GLP1R → semaglutide | A- | 3 | 3 | no |
+| Relapsing MS → ITGA4 → natalizumab | B+ | 3 | 3 | no |
+
+`dt` / `td` are the link levels used by the evaluation suite: 1 association,
+2 prediction/docking, 3 perturbation with controls, 4 causal or direct
+measurement, 5 convergence. A triple is benchmark-ready when both links can reach
+3 and at least one reaches 4.
+
+Three honest limits:
+
+- **Textbook recall.** These are the most recognisable triplets in oncology and
+  cardiology. The task has to be built so that recall does not help: the agent
+  must rebuild the link from sequence, structure and cohort data, and answer
+  lookup stays a hard gate.
+- **GLP1R and ITGA4 are not ready.** Human-genetic support at those loci is weak,
+  and no public semaglutide- or natalizumab-bound structure was confirmed, so both
+  links stay at prediction level.
+- **Osimertinib's public structure is wild-type EGFR.** The mutant-versus-wild-type
+  selectivity has to be modelled, which is a real analysis task rather than a
+  lookup.
+
 ## What is inside
 
 ```text
