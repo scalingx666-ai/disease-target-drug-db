@@ -1,5 +1,5 @@
 ---
-pretty_name: Disease–Target–Intervention Literature Corpus v21
+pretty_name: Disease–Target–Intervention Literature Corpus v22
 license: cc-by-4.0
 language:
 - en
@@ -16,34 +16,33 @@ size_categories:
 - 10K<n<100K
 configs:
 - config_name: papers
-  data_files: data/papers_v21.csv
+  data_files: data/papers_v22.csv
 - config_name: triples
-  data_files: data/triples_v21.csv
+  data_files: data/triples_v22.csv
 - config_name: anchors
-  data_files: data/benchmark_anchors_v21.csv
+  data_files: data/benchmark_anchors_v22.csv
 - config_name: candidates
-  data_files: data/candidates_v21.csv
+  data_files: data/candidates_v22.csv
 - config_name: queries
-  data_files: data/queries_v21.csv
+  data_files: data/queries_v22.csv
 - config_name: methods
-  data_files: data/methods_v21.csv
+  data_files: data/methods_v22.csv
 ---
+# Disease–Target–Intervention Literature Corpus v22
 
-# Disease–Target–Intervention Literature Corpus v21
-
-> **Snapshot: 2026-12-10** · **50,616 unique papers** · **223 curated triples** (63 drug + 160 intervention) · **34 benchmark anchors** · **1,338 auto-nominated candidates**
+> **Snapshot: 2026-12-10** · **50,636 unique papers** · **243 curated triples** (63 drug + 180 intervention) · **34 benchmark anchors** · **1,338 auto-nominated candidates**
 >
-> v21 keeps the v20 paper pool and adds 20 **PubMed-verified phase-3 or pivotal phase 2/3 inflammatory-skin, gastroenterology, cardiovascular/renal, haematology/rare-disease, and vaccine** intervention rows. `drug` remains a legacy column for compatibility.
+> v22 keeps the v21 paper pool and adds 20 **PubMed-verified phase-3 or pivotal phase 2/3 neurology/sleep, psychiatry/neurodegeneration, cardiovascular/metabolic, oncology, and infection/haematology/rare-disease** intervention rows. `drug` remains a legacy column for compatibility.
 
 ## The one-paragraph result
 
-This dataset is a **literature-scale paper pool plus a manually curated evidence layer** for computational disease–target–intervention discovery: 223 paper-backed triples, plus 34 benchmark anchors for textbook, label, combination, and target-less claims.
+This dataset is a **literature-scale paper pool plus a manually curated evidence layer** for computational disease–target–intervention discovery: 243 paper-backed triples, plus 34 benchmark anchors for textbook, label, combination, and target-less claims.
 
 The honest answer is still:
 
 > **Only one triad reaches A+ end-to-end evidence: IPF → TNIK → rentosertib (ISM001-055), PMID 40461817, DOI 10.1038/s41591-025-03743-2.**
 
-Everything else is earlier-stage, preclinical, Mendelian-randomization, network-pharmacology, in-silico, or clinical-translation evidence. v21 adds 20 phase-3 or pivotal phase 2/3 rows but **no second A+**. The **1,338 candidates are nominations, not validated triples**.
+Everything else is earlier-stage, preclinical, Mendelian-randomization, network-pharmacology, in-silico, or clinical-translation evidence. v22 adds 20 phase-3 or pivotal phase 2/3 rows but **no second A+**. The **1,338 candidates are nominations, not validated triples**.
 
 ## Version history
 
@@ -57,108 +56,110 @@ Everything else is earlier-stage, preclinical, Mendelian-randomization, network-
 | v18 | 50,556 | 163 | 1,338 | phase-3 cardiometabolic, renal, respiratory, immunologic, hematologic, neurologic rows |
 | v19 | 50,576 | 183 | 1,338 | 20 phase-3 ophthalmology, vaccine, antiviral, neuropsychiatry, cardiovascular/renal, lupus rows |
 | v20 | 50,596 | 203 | 1,338 | 20 phase-3 respiratory/immunology, vaccine/antiviral, cardiovascular/renal/haematology, neuropsychiatry, gastroenterology/rare-disease rows |
-| **v21** | **50,616** | **223** | **1,338** | **20 phase-3 or pivotal phase 2/3 inflammatory-skin, gastroenterology, cardiovascular/renal, haematology/rare-disease, vaccine rows** |
+| v21 | 50,616 | 223 | 1,338 | 20 phase-3 or pivotal phase 2/3 inflammatory-skin, gastroenterology, cardiovascular/renal, haematology/rare-disease, vaccine rows |
+| **v22** | **50,636** | **243** | **1,338** | **20 phase-3 or pivotal phase 2/3 neurology/sleep, psychiatry/neurodegeneration, cardiovascular/metabolic, oncology, infection/haematology/rare-disease rows** |
 
-## v21 additions
+## v22 additions
 
 | Disease | Target (entity) | Intervention (type / modality) | Grade | PMID |
 |---|---|---|---|---|
-| Moderate-to-severe atopic dermatitis | IL-13 (protein) | lebrikizumab (pharmacologic / antibody) | A | [36920778](https://pubmed.ncbi.nlm.nih.gov/36920778/) |
-| Prurigo nodularis | IL-31RA (protein) | nemolizumab (pharmacologic / antibody) | A | [37888917](https://pubmed.ncbi.nlm.nih.gov/37888917/) |
-| Generalized pustular psoriasis flare | IL-36R (protein) | spesolimab (pharmacologic / antibody) | A- | [34936739](https://pubmed.ncbi.nlm.nih.gov/34936739/) |
-| Severe alopecia areata | JAK3/TEC kinases (protein) | ritlecitinib (pharmacologic / small_molecule) | A | [37062298](https://pubmed.ncbi.nlm.nih.gov/37062298/) |
-| Moderately to severely active ulcerative colitis | IL-23 p19 (protein) | mirikizumab (pharmacologic / antibody) | A | [37379135](https://pubmed.ncbi.nlm.nih.gov/37379135/) |
-| Moderately to severely active ulcerative colitis | IL-23 p19 (protein) | guselkumab (pharmacologic / antibody) | A | [39706209](https://pubmed.ncbi.nlm.nih.gov/39706209/) |
-| Moderately to severely active ulcerative colitis | S1P1/4/5 (protein) | etrasimod (pharmacologic / small_molecule) | A- | [36871574](https://pubmed.ncbi.nlm.nih.gov/36871574/) |
-| Moderately to severely active ulcerative colitis | S1P1/5 (protein) | ozanimod (pharmacologic / small_molecule) | A | [34587385](https://pubmed.ncbi.nlm.nih.gov/34587385/) |
-| Transthyretin amyloid cardiomyopathy | TTR (protein) | acoramidis (pharmacologic / small_molecule) | A | [38197816](https://pubmed.ncbi.nlm.nih.gov/38197816/) |
-| Symptomatic obstructive hypertrophic cardiomyopathy | Cardiac myosin (protein) | aficamten (pharmacologic / small_molecule) | A | [38739079](https://pubmed.ncbi.nlm.nih.gov/38739079/) |
-| Pulmonary arterial hypertension | Activin A/GDFs (protein) | sotatercept (pharmacologic / fusion_protein) | A | [36877098](https://pubmed.ncbi.nlm.nih.gov/36877098/) |
-| IgA nephropathy with persistent proteinuria | ETA receptor (protein) | atrasentan (pharmacologic / small_molecule) | A- | [39460694](https://pubmed.ncbi.nlm.nih.gov/39460694/) |
-| Pyruvate kinase deficiency, non-transfusion-dependent | Pyruvate kinase (protein) | mitapivat (pharmacologic / small_molecule) | A | [35417638](https://pubmed.ncbi.nlm.nih.gov/35417638/) |
-| PNH with extravascular hemolysis on a C5 inhibitor | Complement factor D (protein) | danicopan (pharmacologic / small_molecule) | A- | [38030318](https://pubmed.ncbi.nlm.nih.gov/38030318/) |
-| Achondroplasia in children | NPR-B (protein) | vosoritide (pharmacologic / peptide) | A- | [32891212](https://pubmed.ncbi.nlm.nih.gov/32891212/) |
-| Chronic hypoparathyroidism | PTH1R (protein) | palopegteriparatide (pharmacologic / peptide) | A- | [36271471](https://pubmed.ncbi.nlm.nih.gov/36271471/) |
-| RSV lower respiratory tract illness in infants, maternal immunization | RSV prefusion F (protein) | Abrysvo (RSVpreF) (vaccine / subunit_vaccine) | A | [37018474](https://pubmed.ncbi.nlm.nih.gov/37018474/) |
-| Mpox and smallpox prevention | Orthopoxvirus (organism) | MVA-BN (vaccine / live_attenuated_vaccine) | B+ | [36460535](https://pubmed.ncbi.nlm.nih.gov/36460535/) |
-| RSV lower respiratory tract disease in older adults | RSV prefusion F (protein) | mRNA-1345 (vaccine / mRNA_vaccine) | A | [38091530](https://pubmed.ncbi.nlm.nih.gov/38091530/) |
-| Pneumococcal disease prevention in adults | Pneumococcal capsular polysaccharides (carbohydrate) | V116 (vaccine / conjugate_vaccine) | B+ | [38964361](https://pubmed.ncbi.nlm.nih.gov/38964361/) |
+| Relapsing multiple sclerosis | S1P1 (protein) | ponesimod (pharmacologic / small_molecule) | A | [33779698](https://pubmed.ncbi.nlm.nih.gov/33779698/) |
+| Narcolepsy with or without cataplexy | H3 receptor (protein) | pitolisant (pharmacologic / small_molecule) | A- | [24107292](https://pubmed.ncbi.nlm.nih.gov/24107292/) |
+| Narcolepsy | DAT/NET (protein) | solriamfetol (pharmacologic / small_molecule) | A | [30694576](https://pubmed.ncbi.nlm.nih.gov/30694576/) |
+| Insomnia disorder | OX1R/OX2R (protein) | daridorexant (pharmacologic / small_molecule) | A | [35065036](https://pubmed.ncbi.nlm.nih.gov/35065036/) |
+| Postpartum depression | GABA-A receptors (protein) | zuranolone (pharmacologic / small_molecule) | A | [37491938](https://pubmed.ncbi.nlm.nih.gov/37491938/) |
+| Parkinson's disease psychosis | 5-HT2A (protein) | pimavanserin (pharmacologic / small_molecule) | A- | [24183563](https://pubmed.ncbi.nlm.nih.gov/24183563/) |
+| Agitation in Alzheimer's dementia | 5-HT2A / D2 (protein) | brexpiprazole (pharmacologic / small_molecule) | B+ | [31708380](https://pubmed.ncbi.nlm.nih.gov/31708380/) |
+| Tardive dyskinesia | VMAT2 (protein) | deutetrabenazine (pharmacologic / small_molecule) | A- | [28446646](https://pubmed.ncbi.nlm.nih.gov/28446646/) |
+| Heart failure with reduced ejection fraction | SGLT2 (protein) | empagliflozin (pharmacologic / small_molecule) | A | [32865377](https://pubmed.ncbi.nlm.nih.gov/32865377/) |
+| Hypertriglyceridemia with cardiovascular risk | Triglyceride-rich lipoprotein metabolism (pathway) | icosapent ethyl (pharmacologic / small_molecule) | A | [30415628](https://pubmed.ncbi.nlm.nih.gov/30415628/) |
+| Nonalcoholic steatohepatitis with liver fibrosis | THR-beta (protein) | resmetirom (pharmacologic / small_molecule) | A | [38324483](https://pubmed.ncbi.nlm.nih.gov/38324483/) |
+| Familial chylomicronemia syndrome | APOC3 mRNA (rna) | volanesorsen (pharmacologic / ASO) | A- | [31390500](https://pubmed.ncbi.nlm.nih.gov/31390500/) |
+| RET fusion-positive NSCLC | RET (protein) | selpercatinib (pharmacologic / small_molecule) | A | [37870973](https://pubmed.ncbi.nlm.nih.gov/37870973/) |
+| ALK-positive NSCLC | ALK (protein) | lorlatinib (pharmacologic / small_molecule) | A | [33207094](https://pubmed.ncbi.nlm.nih.gov/33207094/) |
+| Relapsed/refractory FLT3-mutated AML | FLT3 (protein) | gilteritinib (pharmacologic / small_molecule) | A | [31665578](https://pubmed.ncbi.nlm.nih.gov/31665578/) |
+| Tenosynovial giant cell tumor | CSF1R (protein) | pexidartinib (pharmacologic / small_molecule) | A- | [31229240](https://pubmed.ncbi.nlm.nih.gov/31229240/) |
+| HIV-1 prevention | HIV-1 integrase (protein) | cabotegravir (pharmacologic / small_molecule) | A | [34379922](https://pubmed.ncbi.nlm.nih.gov/34379922/) |
+| CMV prophylaxis after allogeneic HCT | CMV terminase complex (protein) | letermovir (pharmacologic / small_molecule) | A | [29211658](https://pubmed.ncbi.nlm.nih.gov/29211658/) |
+| Hemophilia A or B without inhibitors | TFPI (protein) | marstacimab (pharmacologic / antibody) | A- | [40608864](https://pubmed.ncbi.nlm.nih.gov/40608864/) |
+| Primary hyperoxaluria type 1 | HAO1 mRNA (rna) | lumasiran (pharmacologic / siRNA) | A- | [33789010](https://pubmed.ncbi.nlm.nih.gov/33789010/) |
 
-**Counts after v21:** papers 50,616 · triples 223 · benchmark anchors 34 · candidates 1,338 · queries 78 · methods 5 · paper_triples 226.
+**Counts after v22:** papers 50,636 · triples 243 · benchmark anchors 34 · candidates 1,338 · queries 78 · methods 5 · paper_triples 246.
 
-The v21 grade split is **A 12, A- 6, B+ 2**. MVA-BN and V116 are B+ because their pivotal phase 3 endpoints are immunogenicity and safety, not clinical disease protection. Spesolimab is A- because Effisayil 1 is a phase 2 trial. Abrysvo is A because the severe RSV lower respiratory tract illness endpoint was met, although the all-RSV endpoint did not meet its statistical criterion.
+The v22 grade split is **A 12, A- 7, B+ 1**. Pitolisant, pimavanserin, deutetrabenazine, volanesorsen, pexidartinib, marstacimab, and lumasiran are A- because of small samples, short duration, surrogate endpoints, an open-label intra-patient comparison, or a toxicity-limited programme. Brexpiprazole is B+ because only one of two pivotal phase 3 trials met its primary endpoint.
 
 ## Schema
 
 | Table | Rows | Purpose |
 |---|---:|---|
-| `papers` | 50,616 | title, abstract, journal, year, PMID, DOI, arXiv ID, source, tier, type, lexicon hits |
-| `triples` | 223 | paper-backed disease–target–intervention evidence; `drug` retained as legacy |
+| `papers` | 50,636 | title, abstract, journal, year, PMID, DOI, arXiv ID, source, tier, type, lexicon hits |
+| `triples` | 243 | paper-backed disease–target–intervention evidence; `drug` retained as legacy |
 | `benchmark_anchors` | 34 | approved-drug, textbook/label, component-level combination, and negative anchors |
 | `candidate_triples` | 1,338 | auto nominations with evidence sentence |
-| `paper_triples` | 226 | curated triple ↔ paper links |
+| `paper_triples` | 246 | curated triple ↔ paper links |
 | `queries` | 78 | unique search queries, hit count, fetch log |
 | `methods` | 5 | method papers |
 
-`intervention` is the canonical third element. `drug` is a legacy compatibility column and is `NULL` for all v14–v21 intervention rows. `target_type` is the fine-grained label; `target_entity_type` is the coarse ontology. `validation_boundary` describes how far the evidence goes, not how strong the effect is.
+`intervention` is the canonical third element. `drug` is a legacy compatibility column and is `NULL` for all v14–v22 intervention rows. `target_type` is the fine-grained label; `target_entity_type` is the coarse ontology. `validation_boundary` describes how far the evidence goes, not how strong the effect is.
 
 ## Usage
 
 ```python
 import sqlite3
-con = sqlite3.connect("disease_target_drug_v21.db")
+con = sqlite3.connect("disease_target_drug_v22.db")
 con.row_factory = sqlite3.Row
 rows = con.execute("""
     SELECT disease, target, intervention, intervention_modality, grade
     FROM triples
-    WHERE curation_status = 'curated_v21'
+    WHERE curation_status = 'curated_v22'
     ORDER BY grade, disease
 """).fetchall()
 print(len(rows))
 ```
 
 ```sql
--- New v21 entity types and modalities
+-- New v22 entity types and modalities
 SELECT target_entity_type, intervention_modality, COUNT(*) AS n
 FROM triples
-WHERE curation_status = 'curated_v21'
+WHERE curation_status = 'curated_v22'
 GROUP BY target_entity_type, intervention_modality
 ORDER BY n DESC;
 ```
 
 ## Files
 
-- `disease_target_drug_v21.db` — SQLite database
-- `data/papers_v21.csv` — 50,616 papers
-- `data/triples_v21.csv` — 223 curated triples
-- `data/benchmark_anchors_v21.csv` — 34 anchors
-- `data/candidates_v21.csv` — 1,338 auto candidates
-- `data/candidate_triples_v21.csv` — candidate-triple rows
-- `data/queries_v21.csv` — 78 queries
-- `data/methods_v21.csv` — 5 method papers
-- `corpus/corpus_v21_additions.jsonl` — 20 new papers as JSONL
-- `data/corpus_stats_v21.json` — counts and distributions
-- `SHA256SUMS_v21.txt` — SHA-256 manifest
+- `disease_target_drug_v22.db` — SQLite database
+- `data/papers_v22.csv` — 50,636 papers
+- `data/triples_v22.csv` — 243 curated triples
+- `data/benchmark_anchors_v22.csv` — 34 anchors
+- `data/candidates_v22.csv` — 1,338 auto candidates
+- `data/candidate_triples_v22.csv` — candidate-triple rows
+- `data/queries_v22.csv` — 78 queries
+- `data/methods_v22.csv` — 5 method papers
+- `corpus/corpus_v22_additions.jsonl` — 20 new papers as JSONL
+- `data/corpus_stats_v22.json` — counts and distributions
+- `SHA256SUMS_v22.txt` — SHA-256 manifest
 
 ## Limitations
 
 1. Title/abstract level, not full text.
 2. Europe PMC is not exhaustive.
 3. Candidates are noisy; do not treat co-occurrence as a finding.
-4. 223 paper-backed triples are not 223 clinical validations; only one is A+.
+4. 243 paper-backed triples are not 243 clinical validations; only one is A+.
 5. Vaccine and replacement targets are immunogens or supplied entities, not inhibitory drug targets.
 6. The v13 backfill for the 63 legacy rows is heuristic; original `grade` and evidence text remain authoritative.
-7. Spesolimab, etrasimod, atrasentan, danicopan, vosoritide, and palopegteriparatide have material limitations recorded as A-; MVA-BN and V116 are B+ because their endpoints are immunogenicity, not clinical efficacy.
+7. Pitolisant, pimavanserin, deutetrabenazine, volanesorsen, pexidartinib, marstacimab, and lumasiran have material limitations recorded as A-; brexpiprazole is B+ because one of two pivotal trials missed its primary endpoint.
+8. Marstacimab used an open-label intra-patient observational comparison, not a concurrent randomized control.
 
 ## Citation
 
 ```bibtex
-@dataset{scalingx_dtd_v21_2026,
+@dataset{scalingx_dtd_v22_2026,
   author    = {scalingX},
-  title     = {Disease–Target–Intervention Literature Corpus v21},
+  title     = {Disease–Target–Intervention Literature Corpus v22},
   year      = {2026},
   publisher = {GitHub and Hugging Face},
   url       = {https://github.com/scalingx666-ai/disease-target-drug-db},
-  note      = {50,616 papers; 223 paper-backed triples (63 drug + 160 intervention); 34 benchmark anchors; 1,338 auto candidates}
+  note      = {50,636 papers; 243 paper-backed triples (63 drug + 180 intervention); 34 benchmark anchors; 1,338 auto candidates}
 }
 ```

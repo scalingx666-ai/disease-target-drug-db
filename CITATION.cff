@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this corpus, please cite it and the primary papers for any triples you rely on."
-title: "Disease–Target–Intervention Literature Corpus v21"
+title: "Disease–Target–Intervention Literature Corpus v22"
 authors:
   - name: "scalingX"
     alias: "scalingx666-ai"
 date-released: "2026-12-10"
 license: "CC-BY-4.0"
 url: "https://github.com/scalingx666-ai/disease-target-drug-db"
-abstract: "50,616 unique biomedical papers, 223 manually curated paper-backed disease–target–intervention triples (63 drug + 160 intervention), 34 cardinality-aware benchmark anchors (approved-drug, textbook, label, combination, and target-less claims), and 1,338 auto-nominated candidates for computational intervention discovery. v21 adds 20 PubMed-verified phase-3 or pivotal phase 2/3 inflammatory-skin, gastroenterology, cardiovascular/renal, haematology/rare-disease, and vaccine rows, including lebrikizumab, nemolizumab, spesolimab, ritlecitinib, mirikizumab, guselkumab, etrasimod, ozanimod, acoramidis, aficamten, sotatercept, atrasentan, mitapivat, danicopan, vosoritide, palopegteriparatide, Abrysvo (RSVpreF), MVA-BN, mRNA-1345, and V116. The schema keeps computational_role and validation_boundary separate; all 20 v21 rows are computational_role=none."
+abstract: "50,636 unique biomedical papers, 243 manually curated paper-backed disease–target–intervention triples (63 drug + 180 intervention), 34 cardinality-aware benchmark anchors (approved-drug, textbook, label, combination, and target-less claims), and 1,338 auto-nominated candidates for computational intervention discovery. v22 adds 20 PubMed-verified phase-3 or pivotal phase 2/3 neurology/sleep, psychiatry/neurodegeneration, cardiovascular/metabolic, oncology, and infection/haematology/rare-disease rows, including ponesimod, pitolisant, solriamfetol, daridorexant, zuranolone, pimavanserin, brexpiprazole, deutetrabenazine, empagliflozin, icosapent ethyl, resmetirom, volanesorsen, selpercatinib, lorlatinib, gilteritinib, pexidartinib, cabotegravir, letermovir, marstacimab, and lumasiran. The schema keeps computational_role and validation_boundary separate; all 20 v22 rows are computational_role=none."
 keywords:
   - biomedical literature
   - drug repurposing
